@@ -33,6 +33,72 @@ Elles remplacent les décisions du 18/09/2026 et priment en cas de conflit avec 
 - **Décor à venir** : un hôtel particulier parisien, maison de famille confidentielle et cocooning luxueux. Les images actuelles restent en place ; chaque service porte son image dans `src/data/services.ts`, avec le décor cible en commentaire (une ligne à changer le moment venu).
 - **La page de l'architecte est écrite à la 3e personne**, à l'exception de la citation signée.
 
+## Vidéos et appels à l'action de la section Organisations (22/10/2026)
+
+Demande de Sady : des vidéos ultra réalistes pour la section B2B/B2G et des appels à l'action clairs. Spec : `docs/superpowers/specs/2026-10-22-videos-et-cta-organisations-design.md` · plan : `docs/superpowers/plans/2026-10-22-videos-et-cta-organisations.md`.
+
+| Fait | Où |
+|---|---|
+| **Quatre vidéos** générées avec OpenArt (Kling 3 Omni, 1080p, 8 s, sans son), en boucle sans saut de 7 s (la dernière seconde se fond sur la première), en version ordinateur et téléphone recadrée en 9:16. Elles montrent l'escalier (haut de page, aussi sur l'accueil en parcours organisation), un atelier de sept dirigeantes, une consultation individuelle et la fenêtre du Leadership Lab. Les deux scènes avec personnes partent d'images générées d'abord (Nano Banana Pro), pour maîtriser cadrage et visages ; personnes générées, jamais présentées comme des clientes ni comme Huguette | `public/film/org-*.mp4`, `assets/images/cabinet/hp-org-*.jpg`, bruts dans `03_ASSETS_VISUELS/organisations-b2b-b2g/` |
+| **Chargement** : la photo d'abord, la vidéo se fond dessus quand son bloc approche de l'écran, après le premier geste ; pause hors de l'écran ; rien en mouvement réduit, économie de données, 2G/3G ; un bloc du parcours masqué ne charge rien | `components/VideoAmbiance.astro` |
+| **Deux bandeaux vidéo** plein écran : l'atelier (avant les six ateliers, qu'il annonce) et la consultation (après les engagements). Chacun porte une phrase, un grand bouton doré et le lien de la brochure | `components/Organisations.astro`, `contenu/organisations.json` (`bandeaux`) |
+| **Libellé** « Échanger sur votre projet » sur tous les boutons de la section et dans la dernière pièce du film (organisation) ; l'en-tête garde « Prendre rendez-vous ». Bouton du Leadership Lab plein (doré) | `contenu/organisations.json` (`contact.bouton`) |
+| **Brochure** téléchargeable (« Télécharger la brochure (PDF, 4 Mo) ») en haut de page, dans les bandeaux et en fin de page | `public/brochure-executive-leadership-health.pdf` |
+
+Crédits OpenArt dépensés pour cette étape : **1 280** (images des deux scènes 160, vidéos 4 × 280) ; solde 10 320 au 22/10/2026. Les deux scènes avec personnes (atelier, consultation) se jouent une fois et restent sur leur dernière image, puis reprennent quand le bandeau revient à l'écran : leur mouvement de caméra aurait fait sauter une boucle. L'escalier et la fenêtre tournent en boucle.
+
+**À faire avant le lancement** : remplacer la brochure par une version corrigée par Huguette (coquilles « documennt », « vigilence », « Ce que tu analyses », phrase tronquée de la phase 1, « normes RSE ») — même nom de fichier, aucune autre modification nécessaire.
+
+## Aiguillage « Une particulière / Une organisation » (22/10/2026)
+
+Demande de Sady : dès la première image, la visiteuse dit si elle vient comme particulière ou pour une organisation, et toute l'expérience en découle. Spec : `docs/superpowers/specs/2026-10-22-aiguillage-particuliere-organisation-design.md` · plan : `docs/superpowers/plans/2026-10-22-aiguillage-particuliere-organisation.md`. Branche `organisations-b2b-b2g`.
+
+| Fait | Où |
+|---|---|
+| **La question** sur la 1re image du film, sous les textes d'ouverture : « Vous êtes… » · **Une particulière** · **Une organisation**. Le choix fait avancer le film jusqu'à « Bienvenue ». Sans choix, on défile en parcours particulière (l'actuel) | `components/FilmEntree.astro` |
+| **Les pièces du film suivent le profil** (même vidéo, même calage) : salon = Accompagnement individuel, table de réunion = Parcours collectif, bureau exécutif = Audit stratégique, bureau d'accueil = Executive Leadership & Health + Leadership Lab (« Prendre rendez-vous », « Découvrir le dispositif ») | `components/FilmEntree.astro`, `contenu/organisations.json` (`film`) |
+| **L'accueil bascule** sous le film : version particulière (inchangée) ou version organisation (le contenu de la page Organisations, devenu un composant, entrée sans photo avec les phases en colonne). Un lien en tête de chaque version permet de changer | `pages/index.astro`, `components/Organisations.astro`, `pages/organisations.astro` |
+| **L'en-tête et le menu** : « Consultation d'Axe » ou « Prendre rendez-vous » (email prérempli) selon le profil, sur tout le site | `components/Header.astro`, `data/organisations.ts` |
+| **Le profil** : `sessionStorage` `pamojah-profil` (pour la visite, pas de cookie), posé sur `<html data-profil="organisation">` avant l'affichage ; les éléments `data-pour="particuliere|organisation"` ne s'affichent que pour leur profil. Arrivée directe sur `/organisations/` sans choix : profil organisation | `layouts/Base.astro`, `styles/global.css` |
+| **Ombre du film renforcée** : le surtitre des légendes longues (bureau d'accueil) tombait sur les fenêtres claires, à 1,6:1 (défaut antérieur, aussi sur la légende de la Consultation). L'ombre monte désormais jusqu'en haut de l'image et les surtitres sont en ivoire plein : 5,1 à 6,2:1 mesurés, téléphone et ordinateur | `components/FilmEntree.astro` |
+
+Vérifié dans le navigateur (1440 px et 390 px) :
+- choix au clic (une écriture, le film s'arrête sur « Bienvenue ») ;
+- légendes B2B dans chaque pièce, accueil B2B, bouton de l'en-tête ;
+- profil conservé au rechargement, retour au parcours particulière ;
+- mouvement réduit (affiche fixe, question visible, saut vers le bon contenu) ;
+- arrivée directe sur `/organisations/` ;
+- axe-core WCAG 2.2 AA : **0 violation** sur l'accueil dans les deux profils, `/organisations/` et `/le-cabinet/`.
+
+Sans JavaScript, les deux choix sont de simples liens (« Une organisation » → `/organisations/`, « Une particulière » → `#bienvenue`).
+
+**À valider par Huguette** : les quatre légendes du film du parcours organisation sont écrites à partir de la brochure (`V2`), notamment « Six ateliers signature », « Audit · Restitution · Feuille de route » et « Pour aller plus loin : le Leadership Lab, 12 mois, 6 à 10 personnes ».
+
+## Organisations (B2B / B2G) et article d'Huguette (22/10/2026)
+
+Deux documents d'Huguette, rangés dans `01_SOURCES` : la brochure **Executive Leadership & Health** (15/10/2026, 18 p.) et l'article **« Vous avez réussi, mais votre trajectoire ne vous ressemble plus »** (magazine « WIN-GI », 21/10/2026, 3 p.). Branche `organisations-b2b-b2g`.
+
+| Fait | Où |
+|---|---|
+| **Page `/organisations/`** : la brochure dans son ordre (constat, conviction et expertise, cinq approches, publics, dispositif et enjeux, quatre phases, parcours signature en six ateliers, Leadership Lab, modalités, engagements, résultats attendus, presse, prise de rendez-vous). Aucun prix, aucun formulaire : les boutons ouvrent un email prérempli (objet « Executive Leadership & Health — demande de rendez-vous », champs Organisation · fonction · enjeu · nombre de personnes) | `pages/organisations.astro`, `contenu/organisations.json` |
+| **Éditable** dans l'administration : « Pages → Organisations (B2B / B2G) » | `keystatic.config.tsx`, `ADMIN.md` |
+| **Accès** : pied de page (colonne « Le cabinet »), menu plein écran (tablette, téléphone), lien en fin de « À qui s'adresse le Cabinet » sur la page Le Cabinet, plan du site. **Pas dans la barre du haut** : un 7e lien fait passer le bouton « Consultation d'Axe » sur deux lignes dès 1440 px | `data/site.ts` (`navOrganisations`), `Header.astro`, `Footer.astro`, `le-cabinet.astro`, `sitemap.xml.ts` |
+| **Cinq images** de l'hôtel particulier, générées avec OpenArt (Nano Banana Pro, 2K) à partir de trois plans du film en référence : l'escalier (haut de page), le bureau de l'audit, les mains et la tasse (visage hors cadre), le salon en atelier, la fenêtre (Leadership Lab). Variantes non retenues : `03_ASSETS_VISUELS/organisations-b2b-b2g/` | `assets/images/cabinet/hp-escalier.jpg`, `hp-bureau-audit.jpg`, `hp-mains-tasse.jpg`, `hp-salon-atelier.jpg`, `hp-fenetre-blazer.jpg` |
+| **Article** `/apprendre/retrouver-son-axe-professionnel/` (thème Souveraineté), texte d'Huguette mot pour mot ; le titre du magazine est scindé (titre court + premier intertitre « Retrouver son axe professionnel et exercer sa souveraineté ») ; les encadrés (Sophie, la question « Quelle est votre vision de la réussite ? ») deviennent des citations au filet doré | `content/articles/retrouver-son-axe-professionnel.md`, `layouts/PageTexte.astro` |
+| **Descriptions des articles** limitées à 155 signes (le résumé du nouvel article en faisait 207) | `pages/apprendre/[slug].astro` |
+
+Vérifié : construction sans erreur (20 pages) ; axe-core WCAG 2.2 AA **0 violation** sur `/organisations/`, l'article, `/le-cabinet/` et `/apprendre/` ; contrastes mesurés sur photo (texte ivoire ≥ 5,3:1 en haut de page, ≥ 10:1 sur le Leadership Lab, ordinateur et téléphone) — les surtitres posés sur photo passent en ivoire, l'or n'y tenait pas 4,5:1 ; aucun défilement horizontal à 390 px et 1440 px.
+
+### À valider par Huguette (page Organisations et article)
+
+1. **Normes RSE** : « Parce que les normes RSE confèrent à l'employeur l'obligation de protéger… » est devenu « Parce que l'employeur a l'obligation de protéger… » (l'obligation vient du Code du travail, art. L4121-1, pas des normes RSE).
+2. **Phrase tronquée retirée** (phase 1) : « L'objectif est de comprendre les enjeux de leadership, de santé et de charge » — la compléter si elle veut la garder.
+3. **Vocabulaire santé** : la brochure B2B emploie « prévenir l'épuisement », « burn-out », « santé mentale au travail » ; repris tels quels (son texte du 15/10), alors que ces formules ont été retirées des pages B2C le 28/09. À confirmer pour les organisations.
+4. **Intertitres écrits pour la page** (absents de la brochure) : « Un dispositif en quatre phases », « Au plus près de la réalité de votre organisation », « Les engagements du Cabinet Pamojah », surtitres « Le constat », « Résultats attendus », « Le parcours collectif ».
+5. **Presse** : citation de *BRUNE* n° 109 sans les pages scannées (droits du magazine) ; ajouter le lien de l'article s'il est en ligne. Madame Afya n'est pas mentionnée.
+6. **Article** : titre scindé en titre + intertitre (le titre complet ferait 6 à 9 lignes) ; « Une Femme que tout le monde admire » écrit « femme ».
+7. **Menu** : la page est-elle à mettre dans la barre du haut ? Il faudrait alors raccourcir un libellé ou basculer sur le menu « Menu » dès ≈ 1380 px.
+
 ## Ce qui est fait (18/09/2026)
 
 **18 pages** : accueil · **Accompagnements** · Consultation d'Axe · Bilan de soi · Madame la CEO · **Leadership durable & Influence maîtrisée** · La Sphère de pouvoir · L'architecte · Le Cabinet · Apprendre + 3 articles · mentions légales · confidentialité et cookies · conditions de la Consultation · confirmation de réservation · page 404. Plus `robots.txt` et `sitemap.xml`.
