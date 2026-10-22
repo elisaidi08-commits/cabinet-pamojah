@@ -129,6 +129,11 @@ a { color: inherit; }
 .lecture { max-width: var(--lecture); }
 .centre { text-align: center; margin-inline: auto; }
 
+/* Le profil de la visite (particulière par défaut, ou organisation) : posé sur <html> par Base.astro.
+   Un élément data-pour n'est affiché que pour son profil. */
+html[data-profil='organisation'] [data-pour='particuliere'],
+html:not([data-profil='organisation']) [data-pour='organisation'] { display: none !important; }
+
 .grille {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

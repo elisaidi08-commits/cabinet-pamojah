@@ -13,6 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/la-sphere/',
     '/huguette/',
     '/le-cabinet/',
+    '/organisations/',
     '/apprendre/',
     ...articles.map((a) => `/apprendre/${a.id}/`),
   ];

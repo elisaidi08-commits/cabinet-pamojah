@@ -1,0 +1,553 @@
+---
+// Le contenu de la page Organisations (B2B / B2G), réutilisé sous le film de l'accueil pour le profil « organisation ».
+// accueil : l'entrée garde la colonne des phases (comme le Parvis de la version particulière) et le changement
+// de parcours se fait sur place.
+// Textes : src/contenu/organisations.json (« Organisations (B2B / B2G) » dans l'administration).
+// Images et vidéos : l'hôtel particulier, générées en octobre 2026 avec OpenArt (03_ASSETS_VISUELS/organisations-b2b-b2g) ;
+// les personnes sont générées, jamais présentées comme des clientes ni comme Huguette.
+import Titre from './Titre.astro';
+import Photo from './Photo.astro';
+import VideoAmbiance from './VideoAmbiance.astro';
+import { site, citer } from '../data/site';
+import { organisations as o, rendezVousOrganisation as contact } from '../data/organisations';
+import escalier from '../assets/images/cabinet/hp-escalier.jpg';
+import audit from '../assets/images/cabinet/hp-bureau-audit.jpg';
+import mains from '../assets/images/cabinet/hp-mains-tasse.jpg';
+import atelier from '../assets/images/cabinet/hp-salon-atelier.jpg';
+import fenetre from '../assets/images/cabinet/hp-fenetre-blazer.jpg';
+import atelierScene from '../assets/images/cabinet/hp-org-atelier.jpg';
+import consultationScene from '../assets/images/cabinet/hp-org-consultation.jpg';
+
+// La brochure du 15/10/2026, téléchargeable (à remplacer par la version corrigée d'Huguette avant le lancement).
+const brochure = '/brochure-executive-leadership-health.pdf';
+
+interface Props {
+  accueil?: boolean;
+}
+const { accueil = false } = Astro.props;
+
+// Une image par phase, dans l'ordre (la dernière phase, une liste, n'en a pas).
+const imagesPhases = [
+  { src: audit, ratio: '4 / 3', position: '50% 55%' },
+  { src: mains, ratio: '4 / 5', position: '50% 60%' },
+  { src: atelier, ratio: '4 / 3', position: '50% 60%' },
+];
+const nombres = ['une', 'deux', 'trois', 'quatre', 'cinq', 'six'];
+const enLettres = (n: number) => nombres[n - 1] ?? String(n);
+// « Une approche clinique » → « Clinique », pour le titre de la section.
+// Espace insécable avant le point médian : il reste en fin de ligne, jamais en début.
+const approchesCourtes = o.approches
+  .map((a) => a.titre.replace(/^une approche\s+/i, ''))
+  .map((t) => t.charAt(0).toUpperCase() + t.slice(1))
+  .join(' · ');
+---
+  <section class="entree fond-noir">
+    <VideoAmbiance
+      image={escalier}
+      alt="L’escalier de pierre de l’hôtel particulier, sa rampe de fer forgé et ses suspensions de laiton."
+      video="/film/org-escalier.mp4"
+      videoTel="/film/org-escalier-tel.mp4"
+      position="58% 50%"
+      eager={!accueil}
+    />
+    <div class="entree__voile" aria-hidden="true"></div>
+    <div class:list={['conteneur', 'entree__texte', { 'entree__grille': accueil }]}>
+      <div>
+      <span class="surtitre">{o.surtitre}</span>
+      <h1>{o.titre}</h1>
+      <p class="entree__devise">« {citer(o.devise)} »</p>
+      {!accueil && (
+        <ul class="faits" aria-label="Le dispositif en bref">
+          {o.phases.map((p) => <li>{p.titre}</li>)}
+        </ul>
+      )}
+      <div class="actions">
+        <a class="bouton" href={contact}>{o.contact.bouton}<span class="visually-hidden"> par email</span></a>
+        <a class="lien" href="#dispositif">Découvrir le dispositif</a>
+      </div>
+      <p class="brochure"><a class="lien" href={brochure} download>{o.contact.brochure}</a></p>
+      <p class="aiguillage">
+        {accueil ? (
+          <a class="lien" href="/" data-choisir-profil="particuliere" data-sur-place data-annonce="Parcours particulière : l’accueil présente les accompagnements.">{o.aiguillage.versParticuliere}</a>
+        ) : (
+          <a class="lien" href="/" data-choisir-profil="particuliere">{o.aiguillage.versParticuliere}</a>
+        )}
+      </p>
+      </div>
+      {/* Sur l'accueil, sans photo : les phases en colonne, comme la promesse du Parvis de la version particulière. */}
+      {accueil && (
+        <ul class="promesse" aria-label="Le dispositif en bref">
+          {o.phases.map((p) => <li>{p.titre}</li>)}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="section fond-sable" aria-labelledby="constat">
+    <div class="conteneur deux-col">
+      <Titre surtitre="Le constat" id="constat">{o.constat.titre}</Titre>
+      <div>
+        <p class="chapo">{o.constat.chapo}</p>
+        <div class="espace">
+          {o.constat.textes.map((t) => <p>{t}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-noir" aria-labelledby="conviction">
+    <div class="conteneur">
+      <div class="conviction centre apparait">
+        <h2 class="surtitre" id="conviction">Notre conviction</h2>
+        <p class="conviction__texte">{o.conviction.texte}</p>
+        <p class="chapo espace">{o.conviction.suite}</p>
+      </div>
+      <div class="ornement" aria-hidden="true"><span></span></div>
+      <div class="deux-col expertise">
+        <div>
+          <h3 class="surtitre">Notre expertise</h3>
+          <p class="chapo espace-s">{o.expertise.texte}</p>
+        </div>
+        <div>
+          <p class="surtitre">{o.expertise.intro}</p>
+          <ul class="liste-filets espace-s">
+            {o.expertise.elements.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-ivoire" aria-labelledby="approche">
+    <div class="conteneur">
+      <Titre surtitre="Notre approche" id="approche">{approchesCourtes}</Titre>
+      <p class="chapo espace lecture">{o.approcheChapo}</p>
+      <ul class="rangs">
+        {o.approches.map((a, i) => (
+          <li class="rang apparait" style={`--delai: ${i * 80}ms`}>
+            <h3>{a.titre}</h3>
+            <p>{a.texte}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fond-sable" aria-labelledby="pour-qui">
+    <div class="conteneur">
+      <Titre surtitre="À qui s’adressent nos offres" id="pour-qui">Pour quelles organisations ?</Titre>
+      <div class="deux-col espace-l">
+        <div>
+          <h3 class="surtitre">Nos offres s’adressent aux</h3>
+          <ul class="liste-filets espace-s">
+            {o.organisations.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="surtitre">Elles ont été conçues spécifiquement pour les</h3>
+          <ul class="liste-filets espace-s">
+            {o.publics.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-noir" id="dispositif" aria-labelledby="dispositif-titre">
+    <div class="conteneur deux-col">
+      <div>
+        <Titre surtitre="Notre dispositif" id="dispositif-titre">{o.dispositif.nom}</Titre>
+        <div class="espace">
+          {o.dispositif.textes.map((t) => <p class="chapo">{t}</p>)}
+        </div>
+      </div>
+      <div>
+        <h3 class="surtitre">Pour quels enjeux ?</h3>
+        <p class="espace-s">{o.dispositif.enjeuxIntro}</p>
+        <ul class="liste-filets espace-s">
+          {o.dispositif.enjeux.map((e) => <li>{e}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-ivoire" aria-labelledby="phases">
+    <div class="conteneur">
+      <Titre surtitre={o.dispositif.nom} id="phases">Un dispositif en {enLettres(o.phases.length)} phases</Titre>
+      <ol class="phases">
+        {o.phases.map((p, i) => {
+          const image = imagesPhases[i];
+          return (
+            <li class:list={['phase', { 'phase--inverse': i % 2 === 1, 'phase--sans-image': !image }]}>
+              {image && (
+                <Photo
+                  src={image.src}
+                  alt=""
+                  widths={[480, 720, 960, 1280]}
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                  class="phase__image"
+                  style={`aspect-ratio: ${image.ratio}; object-position: ${image.position}`}
+                  pictureAttributes={{ class: 'phase__photo' }}
+                />
+              )}
+              <div class="phase__texte">
+                <span class="phase__num">Phase {i + 1}</span>
+                <h3>{p.titre}</h3>
+                <div class="espace-s">
+                  {p.textes.map((t) => <p>{t}</p>)}
+                </div>
+                {p.listes.map((l) => (
+                  <div class="phase__liste">
+                    {l.titre && <p class="surtitre">{l.titre}</p>}
+                    <ul class="liste-filets">
+                      {l.elements.map((e) => <li>{e}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Bandeau vidéo : l'atelier (il annonce le parcours collectif qui suit) -->
+  <section class="bandeau" aria-labelledby="bandeau-atelier">
+    <VideoAmbiance image={atelierScene} video="/film/org-atelier.mp4" videoTel="/film/org-atelier-tel.mp4" boucle={false} />
+    <div class="bandeau__voile" aria-hidden="true"></div>
+    <div class="conteneur centre bandeau__texte">
+      <h2 class="bandeau__phrase" id="bandeau-atelier">{o.bandeaux.atelier}</h2>
+      <div class="bandeau__actions">
+        <a class="bouton bouton--grand" href={contact}>{o.contact.bouton}<span class="visually-hidden"> par email</span></a>
+        <a class="lien" href={brochure} download>{o.contact.brochure}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-sable" aria-labelledby="parcours">
+    <div class="conteneur">
+      <Titre surtitre="Le parcours collectif" id="parcours">{o.parcours.titre}</Titre>
+      <ol class="ateliers">
+        {o.parcours.ateliers.map((a, i) => (
+          <li class="apparait" style={`--delai: ${(i % 3) * 120}ms`}>
+            <span class="num">Atelier {i + 1}</span>
+            <h3>{a.titre}</h3>
+            <p>{a.texte}</p>
+          </li>
+        ))}
+      </ol>
+      {o.parcours.note && <p class="note">{o.parcours.note}</p>}
+    </div>
+  </section>
+
+  <section class="lab" aria-labelledby="lab-titre">
+    <VideoAmbiance image={fenetre} video="/film/org-lab.mp4" videoTel="/film/org-lab-tel.mp4" position="66% 50%" />
+    <div class="lab__voile" aria-hidden="true"></div>
+    <div class="conteneur lab__texte">
+      <span class="surtitre">Pour aller plus loin</span>
+      <h2 class="titre-section" id="lab-titre">{o.lab.nom}</h2>
+      <p class="lab__question">{o.lab.question}</p>
+      <div class="espace">
+        {o.lab.textes.map((t) => <p>{t}</p>)}
+      </div>
+      <ul class="faits" aria-label="Le Leadership Lab en bref">
+        {o.lab.faits.map((f) => <li>{f}</li>)}
+      </ul>
+      <a class="bouton espace" href={contact}>{o.contact.bouton}<span class="visually-hidden"> par email</span></a>
+    </div>
+  </section>
+
+  <section class="section fond-ivoire" aria-labelledby="modalites">
+    <div class="conteneur deux-col">
+      <div>
+        <Titre surtitre="Modalités d’intervention" id="modalites">Au plus près de la réalité de votre organisation</Titre>
+        <p class="chapo espace">{o.modalites.presentiel}</p>
+      </div>
+      <div>
+        <p class="surtitre">{o.modalites.intro}</p>
+        <ul class="liste-filets espace-s">
+          {o.modalites.lieux.map((e) => <li>{e}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-noir" aria-labelledby="engagements">
+    <div class="conteneur">
+      <Titre surtitre={site.signature} id="engagements">Les engagements du Cabinet Pamojah</Titre>
+      <ul class="engagements">
+        {o.engagements.map((e, i) => (
+          <li class="apparait" style={`--delai: ${i * 80}ms`}>
+            <h3>{e.titre}</h3>
+            <p>{e.texte}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Bandeau vidéo : la consultation individuelle. Texte à gauche, sur le mur : les visages restent dégagés. -->
+  <section class="bandeau bandeau--gauche" aria-labelledby="bandeau-consultation">
+    <VideoAmbiance image={consultationScene} video="/film/org-consultation.mp4" videoTel="/film/org-consultation-tel.mp4" position="64% 50%" boucle={false} />
+    <div class="bandeau__voile" aria-hidden="true"></div>
+    <div class="conteneur bandeau__texte">
+      <div class="bandeau__bloc">
+        <h2 class="bandeau__phrase" id="bandeau-consultation">{o.bandeaux.consultation}</h2>
+        <div class="bandeau__actions">
+          <a class="bouton bouton--grand" href={contact}>{o.contact.bouton}<span class="visually-hidden"> par email</span></a>
+          <a class="lien" href={brochure} download>{o.contact.brochure}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-sable" aria-labelledby="resultats">
+    <div class="conteneur">
+      <Titre surtitre="Résultats attendus" id="resultats">Ce que votre organisation peut attendre</Titre>
+      <div class="deux-col espace-l">
+        <div>
+          <h3 class="surtitre">Les participantes</h3>
+          <p class="espace-s">{o.resultats.participantesIntro}</p>
+          <ul class="liste-filets espace-s">
+            {o.resultats.participantes.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="surtitre">L’organisation</h3>
+          <p class="espace-s">{o.resultats.organisationIntro}</p>
+          <ul class="liste-filets espace-s">
+            {o.resultats.organisation.map((e) => <li>{e}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-ivoire" aria-labelledby="presse">
+    <div class="conteneur centre presse">
+      <h2 class="surtitre" id="presse">Dans la presse</h2>
+      <p class="presse__media">{o.presse.media}</p>
+      <blockquote class="presse__citation">
+        <p>« {citer(o.presse.citation)} »</p>
+        <footer>Huguette Tolo-Tolo Ngemeyeme, portrait « {citer(o.presse.titre)} »</footer>
+      </blockquote>
+      <a class="lien espace-s" href="/huguette/">Découvrir l’architecte du Cabinet</a>
+    </div>
+  </section>
+
+  <section class="section fond-noir" id="contact" aria-labelledby="contact-titre">
+    <div class="conteneur centre contact">
+      <h2 class="surtitre" id="contact-titre">Prendre rendez-vous</h2>
+      <p class="contact__question">{o.contact.question}</p>
+      <a class="bouton espace" href={contact}>{o.contact.bouton}<span class="visually-hidden"> par email</span></a>
+      <p class="contact__email">Contactez-nous par mail à <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="brochure"><a class="lien" href={brochure} download>{o.contact.brochure}</a></p>
+      <div class="ornement" aria-hidden="true"><span></span></div>
+      <p class="signature">{site.signature}</p>
+    </div>
+  </section>
+
+<style>
+  .espace { margin-top: var(--e-6); }
+  .espace-s { margin-top: var(--e-4); }
+  .espace-l { margin-top: var(--e-8); }
+  .deux-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--e-8);
+    align-items: start;
+  }
+
+  /* Haut de page : l'escalier en mouvement (VideoAmbiance), le texte posé sur le mur clair à gauche. */
+  .entree { position: relative; display: grid; align-items: end; overflow: hidden; min-height: min(92vh, 900px); }
+  /* Le mur de l'escalier est très clair : le voile s'assombrit aussi vers la gauche, sous le texte. */
+  .entree__voile {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(13, 13, 13, 0.6) 0%, rgba(13, 13, 13, 0.3) 45%, rgba(13, 13, 13, 0) 70%),
+      linear-gradient(to top, rgba(13, 13, 13, 0.9) 0%, rgba(13, 13, 13, 0.62) 50%, rgba(13, 13, 13, 0.3) 100%);
+  }
+  .entree__texte { position: relative; padding-block: var(--e-10) var(--e-8); }
+  /* L'or n'atteint que 2,4:1 sur le haut du mur, même voilé : le surtitre passe en ivoire (≈ 6:1). */
+  .entree .surtitre { color: var(--ivoire); }
+  .entree__texte h1 { margin: var(--e-4) 0 var(--e-5); max-width: 20ch; }
+  .entree__devise { max-width: 40rem; font-size: var(--t-chapo); font-style: italic; line-height: 1.4; }
+  .entree__texte .faits { max-width: 46rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-7); }
+  .aiguillage { margin-top: var(--e-6); }
+  .brochure { margin-top: var(--e-4); }
+  .entree__grille {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--e-8);
+    align-items: end;
+  }
+  .promesse { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--or); }
+  .promesse li {
+    padding: var(--e-3) 0 var(--e-3) var(--e-5);
+    font-family: var(--f-capitales);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .conviction { max-width: 52rem; }
+  .conviction__texte {
+    margin-top: var(--e-5);
+    font-size: clamp(30px, 2vw + 20px, 48px);
+    font-style: italic;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .conviction .chapo { color: rgba(244, 238, 232, 0.85); }
+  .expertise { margin-top: var(--e-9); }
+
+  /* Les cinq approches : un rang par approche, le nom à gauche, le texte à droite. */
+  .rangs { margin: var(--e-8) 0 0; padding: 0; list-style: none; }
+  .rang {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--e-3) var(--e-8);
+    padding: var(--e-6) 0;
+    border-top: 1px solid var(--or);
+  }
+  .rang:last-child { border-bottom: 1px solid var(--or); }
+  .rang h3 { font-size: 28px; }
+
+  /* Les phases : image et texte alternés ; l'image reste à l'écran pendant la lecture des longues listes. */
+  .phases { margin: var(--e-9) 0 0; padding: 0; list-style: none; display: grid; gap: var(--e-10); }
+  .phase {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--e-8);
+    align-items: start;
+  }
+  .phase--inverse { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  /* La photo est un <picture> : c'est lui qui se place dans la grille et reste à l'écran. */
+  .phase--inverse :global(.phase__photo) { order: 2; }
+  :global(.phase__photo) { position: sticky; top: calc(var(--entete) + var(--e-6)); }
+  :global(.phase__image) { width: 100%; height: auto; object-fit: cover; }
+  .phase--sans-image { grid-template-columns: 1fr; }
+  .phase--sans-image .phase__texte { max-width: none; }
+  .phase--sans-image .phase__liste .liste-filets { columns: 2; column-gap: var(--e-8); }
+  .phase--sans-image .phase__liste li { break-inside: avoid; }
+  .phase__num {
+    display: block;
+    padding-top: var(--e-4);
+    border-top: 1px solid var(--or);
+    font-family: var(--f-capitales);
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--or-fonce);
+  }
+  .phase h3 { margin-top: var(--e-3); font-size: var(--t-h2); line-height: 1.1; }
+  .phase__liste { margin-top: var(--e-6); }
+  .phase__liste .liste-filets { margin-top: var(--e-3); font-size: 19px; }
+
+  .ateliers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--e-7) var(--e-6);
+    margin: var(--e-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ateliers li { padding-top: var(--e-5); border-top: 1px solid var(--or); }
+  .ateliers h3 { margin: var(--e-3) 0; font-size: 27px; }
+  .ateliers p { font-style: italic; color: var(--encre-douce); }
+  .num { display: block; font-family: var(--f-capitales); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-fonce); }
+  .note { margin-top: var(--e-8); font-style: italic; }
+
+  /* Le Leadership Lab : la fenêtre, le texte sur le mur à gauche. */
+  .lab { position: relative; overflow: hidden; color: var(--ivoire); padding-block: var(--section); }
+  .lab__voile {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(13, 13, 13, 0.8) 0%, rgba(13, 13, 13, 0.62) 50%, rgba(13, 13, 13, 0.22) 100%);
+  }
+  .lab__texte { position: relative; }
+  .lab__texte > * { max-width: 36rem; }
+  .lab .surtitre { color: var(--ivoire); }  /* sur photo, comme en haut de page : l'or n'y tient pas 4,5:1 */
+  .lab__question { margin-top: var(--e-5); font-size: var(--t-chapo); font-style: italic; line-height: 1.4; }
+  .lab .faits { border-top-color: var(--or); }
+
+  /* Bandeaux vidéo : une phrase, le bouton doré, la brochure. Voile plein : le texte reste lisible sur toute la vidéo. */
+  .bandeau { position: relative; overflow: hidden; color: var(--ivoire); padding-block: calc(var(--section) * 1.1); }
+  .bandeau__voile { position: absolute; inset: 0; background: rgba(13, 13, 13, 0.62); }
+  .bandeau__texte { position: relative; max-width: 52rem; }
+  .bandeau__phrase { font-size: clamp(30px, 2.2vw + 18px, 50px); font-style: italic; line-height: 1.2; text-wrap: balance; }
+  .bandeau__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-7); }
+  .bouton--grand { min-height: 60px; padding: 18px 38px; font-size: 15px; }
+  /* Variante à gauche : le texte sur le mur, le voile s'éclaircit vers les personnes. */
+  .bandeau--gauche .bandeau__texte { max-width: calc(var(--largeur) + 2 * var(--gouttiere)); }
+  .bandeau__bloc { max-width: 34rem; }
+  .bandeau--gauche .bandeau__actions { justify-content: flex-start; }
+  .bandeau--gauche .bandeau__voile {
+    background: linear-gradient(to right, rgba(13, 13, 13, 0.8) 0%, rgba(13, 13, 13, 0.66) 40%, rgba(13, 13, 13, 0.25) 75%, rgba(13, 13, 13, 0.15) 100%);
+  }
+
+  .engagements {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--e-6);
+    margin: var(--e-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .engagements li { padding-top: var(--e-5); border-top: 1px solid var(--or); }
+  .engagements h3 { margin-bottom: var(--e-3); font-size: 26px; }
+  .engagements p { font-size: 19px; color: rgba(244, 238, 232, 0.85); }
+
+  .presse { max-width: 48rem; }
+  .presse__media {
+    margin-top: var(--e-5);
+    font-family: var(--f-capitales);
+    font-size: clamp(22px, 1vw + 16px, 30px);
+    letter-spacing: 0.24em;
+  }
+  .presse__citation { margin: var(--e-6) 0 0; }
+  .presse__citation p { font-size: clamp(28px, 1.8vw + 18px, 42px); font-style: italic; line-height: 1.25; text-wrap: balance; }
+  .presse__citation footer { margin-top: var(--e-5); color: var(--encre-douce); }
+
+  .contact { max-width: 46rem; }
+  .contact__question { margin-top: var(--e-5); font-size: clamp(26px, 1.4vw + 18px, 36px); line-height: 1.3; text-wrap: balance; }
+  .contact__email { margin-top: var(--e-5); color: rgba(244, 238, 232, 0.85); }
+  .contact__email a { color: var(--or); text-underline-offset: 3px; }
+  .contact .ornement { margin-top: var(--e-8); }
+  .signature {
+    font-family: var(--f-capitales);
+    font-size: 12.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+
+  @media (max-width: 1100px) {
+    .engagements { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .deux-col, .phase, .phase--inverse, .entree__grille { grid-template-columns: 1fr; }
+    .phase--inverse :global(.phase__photo) { order: 0; }
+    :global(.phase__photo) { position: static; }
+    .rang { grid-template-columns: 1fr; }
+    .ateliers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .engagements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .phases { gap: var(--e-9); }
+    /* Sur téléphone, le texte occupe toute la largeur et l'escalier, très clair, passe dessous : voiles renforcés. */
+    .entree__voile { background: linear-gradient(to top, rgba(13, 13, 13, 0.92) 0%, rgba(13, 13, 13, 0.74) 55%, rgba(13, 13, 13, 0.62) 100%); }
+    .lab__voile { background: rgba(13, 13, 13, 0.7); }
+    .bandeau--gauche .bandeau__voile { background: rgba(13, 13, 13, 0.68); }
+    /* Téléphone : le bandeau garde de la hauteur pour que la scène se voie autour du texte. */
+    .bandeau { display: grid; align-content: center; min-height: min(80vh, 640px); }
+  }
+  @media (max-width: 560px) {
+    .ateliers, .engagements { grid-template-columns: 1fr; }
+    .phase--sans-image .phase__liste .liste-filets { columns: 1; }
+    /* Le lien de la brochure tient sur une ligne (sinon « 4 Mo » passe seul à la ligne, la flèche au bord). */
+    .bandeau .lien, .brochure .lien { font-size: 11.5px; letter-spacing: 0.1em; }
+  }
+</style>

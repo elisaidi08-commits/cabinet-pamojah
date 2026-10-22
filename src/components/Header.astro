@@ -4,9 +4,11 @@
 // Sur téléphone, le bouton de réservation vit ici (version courte « Réserver ») plutôt que dans une barre fixe
 // en bas de l'écran, jugée trop présente pendant la lecture (Sady, 18/09/2026).
 import Logo from './Logo.astro';
-import { nav, site } from '../data/site';
+import { nav, navOrganisations, site } from '../data/site';
+import { rendezVousOrganisation } from '../data/organisations';
 
 const current = Astro.url.pathname;
+const navMenu = [...nav, navOrganisations];
 ---
 <header class="entete" data-entete>
   <div class="conteneur entete__rang">
@@ -24,9 +26,14 @@ const current = Astro.url.pathname;
       </ul>
     </nav>
 
-    <a class="bouton entete__action" href="/consultation-axe/#reserver" aria-label={`Réserver ma ${site.consultation.name}`}>
+    <!-- Le bouton suit le profil de la visite (data-pour) : réserver la Consultation, ou écrire pour une organisation. -->
+    <a class="bouton entete__action" data-pour="particuliere" href="/consultation-axe/#reserver" aria-label={`Réserver ma ${site.consultation.name}`}>
       <span class="entete__action-long">{site.consultation.name}</span>
       <span class="entete__action-court" aria-hidden="true">Réserver</span>
+    </a>
+    <a class="bouton entete__action" data-pour="organisation" href={rendezVousOrganisation} aria-label="Prendre rendez-vous par email">
+      <span class="entete__action-long">Prendre rendez-vous</span>
+      <span class="entete__action-court" aria-hidden="true">Contact</span>
     </a>
 
     <button class="entete__menu" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false" aria-label="Menu" data-ouvre-menu>
@@ -44,11 +51,12 @@ const current = Astro.url.pathname;
   <nav aria-label="Menu principal">
     <ul class="menu__liens">
       <li><a href="/">Accueil</a></li>
-      {nav.map((item) => <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>)}
+      {navMenu.map((item) => <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>)}
     </ul>
   </nav>
   <div class="menu__bas">
-    <a class="bouton" href="/consultation-axe/#reserver">Réserver ma {site.consultation.name}</a>
+    <a class="bouton" data-pour="particuliere" href="/consultation-axe/#reserver">Réserver ma {site.consultation.name}</a>
+    <a class="bouton" data-pour="organisation" href={rendezVousOrganisation}>Prendre rendez-vous<span class="visually-hidden"> par email</span></a>
     <p class="menu__signature">{site.signature}</p>
   </div>
 </dialog>

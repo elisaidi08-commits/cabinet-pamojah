@@ -74,6 +74,15 @@ const hasBefore = Astro.slots.has('avant-entete');
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Sans JavaScript, les textes à apparition restent visibles. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Le profil de la visite, appliqué avant l'affichage (pas de clignotement du bouton de l'en-tête).
+         Arrivée directe sur la page Organisations sans choix préalable : profil organisation. -->
+    <script is:inline>
+      try {
+        var profil = sessionStorage.getItem('pamojah-profil');
+        if (!profil && location.pathname.indexOf('/organisations') === 0) sessionStorage.setItem('pamojah-profil', (profil = 'organisation'));
+        if (profil === 'organisation') document.documentElement.dataset.profil = 'organisation';
+      } catch (e) {}
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -101,6 +110,7 @@ const hasBefore = Astro.slots.has('avant-entete');
   </head>
   <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <p class="visually-hidden" aria-live="polite" data-annonce-profil></p>
     <Consentement />
     <slot name="avant-entete" />
     <Header />
@@ -128,6 +138,42 @@ const hasBefore = Astro.slots.has('avant-entete');
       } else {
         elements.forEach((el) => el.classList.add('est-visible'));
       }
+
+      // Le choix « Une particulière / Une organisation » : mémorisé pour la visite, appliqué à tout le site.
+      // data-sur-place : le changement se fait sans quitter la page (film, haut de l'accueil) ; sinon le lien suit son adresse.
+      const choixFait = () => {
+        try { return Boolean(sessionStorage.getItem('pamojah-profil')); } catch { return false; }
+      };
+      const marquerChoix = () => {
+        const profil = document.documentElement.dataset.profil === 'organisation' ? 'organisation' : 'particuliere';
+        const fait = choixFait();
+        document.querySelectorAll<HTMLElement>('[data-choisir-profil]').forEach((l) => {
+          if (fait && l.dataset.choisirProfil === profil) l.setAttribute('aria-current', 'true');
+          else l.removeAttribute('aria-current');
+        });
+      };
+      document.addEventListener('click', (e) => {
+        const lien = (e.target as Element | null)?.closest<HTMLElement>('[data-choisir-profil]');
+        if (!lien) return;
+        const profil = lien.dataset.choisirProfil === 'organisation' ? 'organisation' : 'particuliere';
+        try { sessionStorage.setItem('pamojah-profil', profil); } catch {}
+        if (profil === 'organisation') document.documentElement.dataset.profil = 'organisation';
+        else delete document.documentElement.dataset.profil;
+        marquerChoix();
+        if (!lien.hasAttribute('data-sur-place')) return;
+        e.preventDefault();
+        const annonce = document.querySelector<HTMLElement>('[data-annonce-profil]');
+        if (annonce) annonce.textContent = lien.dataset.annonce ?? '';
+        // Le film peut prendre la suite (il avance jusqu'à « Bienvenue ») ; sinon on va au début de l'accueil.
+        const suite = new CustomEvent('pamojah:profil', { cancelable: true, detail: { profil, lien } });
+        if (document.dispatchEvent(suite)) {
+          const cible = document.getElementById('bienvenue');
+          const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+          cible?.scrollIntoView({ behavior: doux ? 'smooth' : 'instant' });
+          cible?.focus({ preventScroll: true });
+        }
+      });
+      marquerChoix();
     </script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { disclaimer, legal, nav, site } from '../data/site';
+import { disclaimer, legal, nav, navOrganisations, site } from '../data/site';
 
 const annee = new Date().getFullYear();
 ---
@@ -14,7 +14,7 @@ const annee = new Date().getFullYear();
       <nav class="pied__col" aria-label="Pied de page">
         <p class="surtitre">Le cabinet</p>
         <ul>
-          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {[...nav, navOrganisations].map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
       </nav>
 

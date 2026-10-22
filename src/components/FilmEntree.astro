@@ -6,12 +6,24 @@
 // Cinq plans, même récit dans les deux formats, chacun tourné dans son format : couloir · salon
 // (Bilan de soi) · table de réunion (Madame la CEO) · bureau exécutif (Leadership durable) ·
 // bureau d'accueil (Consultation d'Axe).
-// Sans JavaScript ou avec le mouvement réduit : l'affiche et le texte d'ouverture.
+// La première image pose la question « Vous êtes… » : chaque pièce présente ensuite les services du profil
+// choisi (data-pour), particulière par défaut.
+// Sans JavaScript ou avec le mouvement réduit : l'affiche et le texte d'ouverture, question comprise.
 import Logo from './Logo.astro';
 import { services, consultationCarte, ACCES_COURT } from '../data/services';
 import { empreinte } from '../data/fichiers';
 import accueil from '../contenu/accueil.json';
+import { organisations, rendezVousOrganisation } from '../data/organisations';
 const f = accueil.film;
+// La question d'entrée et le parcours organisation : les mêmes pièces présentent le dispositif B2B,
+// avec le même calage que la légende B2C de la pièce (même clé data-legende).
+const ag = organisations.aiguillage;
+const fo = organisations.film;
+const piecesOrganisation = [
+  ['bilan-de-soi', fo.salon],
+  ['madame-la-ceo', fo.reunion],
+  ['leadership-durable', fo.executif],
+] as const;
 
 // Deux temps : une version légère pour que le film réagisse vite, puis la HD en arrière-plan.
 // L'empreinte du fichier fait partie de l'adresse : un film remplacé s'affiche tout de suite,
@@ -42,6 +54,13 @@ const SOURCES = {
       <p class="surtitre">{f.ouvertureSurtitre}</p>
       <p class="film__lieu">{f.ouvertureTitre}</p>
       <p class="film__description">{f.ouvertureTexte}</p>
+      <div class="film__choix" role="group" aria-labelledby="film-question">
+        <p class="film__question" id="film-question">{ag.question}</p>
+        <div class="film__choix-liens">
+          <a class="bouton bouton--contour" href="#bienvenue" data-choisir-profil="particuliere" data-sur-place data-annonce="Parcours particulière : le film présente les accompagnements.">{ag.particuliere}</a>
+          <a class="bouton bouton--contour" href="/organisations/" data-choisir-profil="organisation" data-sur-place data-annonce="Parcours organisation : le film présente les services pour les organisations.">{ag.organisation}</a>
+        </div>
+      </div>
       <p class="film__indice" aria-hidden="true">{f.ouvertureIndice}</p>
     </div>
 
@@ -53,7 +72,7 @@ const SOURCES = {
 
     <!-- Une pièce par accompagnement : le salon, la table de réunion, le bureau exécutif -->
     {services.map((s) => (
-      <div class="film__legende film__service" data-legende={s.slug} data-ombre>
+      <div class="film__legende film__service" data-legende={s.slug} data-pour="particuliere" data-ombre>
         <p class="surtitre">Programme · {s.duree}</p>
         <p class="film__nom">{s.nom}</p>
         <p class="devise">{s.devise}</p>
@@ -64,7 +83,7 @@ const SOURCES = {
     ))}
 
     <!-- Le bureau d'accueil : la Consultation d'Axe (reste jusqu'à la fin du film) -->
-    <div class="film__legende film__service" data-legende="consultation" data-ombre>
+    <div class="film__legende film__service" data-legende="consultation" data-pour="particuliere" data-ombre>
       <p class="surtitre">Le point d’entrée de notre univers</p>
       <p class="film__nom">{consultationCarte.nom}</p>
       <p class="devise">{consultationCarte.devise}</p>
@@ -73,6 +92,28 @@ const SOURCES = {
       <div class="film__actions">
         <a class="bouton" href="/consultation-axe/#reserver">Réserver ma Consultation d’Axe</a>
         <a class="lien" href={consultationCarte.href}>Découvrir la Consultation</a>
+      </div>
+    </div>
+
+    <!-- Parcours organisation : les mêmes pièces présentent le dispositif Executive Leadership & Health -->
+    {piecesOrganisation.map(([cle, p]) => (
+      <div class="film__legende film__service" data-legende={cle} data-pour="organisation" data-ombre>
+        <p class="surtitre">{p.surtitre}</p>
+        <p class="film__nom">{p.nom}</p>
+        <p class="devise">{p.devise}</p>
+        <p class="film__description">{p.texte}</p>
+        <p class="film__acces">{p.acces}</p>
+      </div>
+    ))}
+    <div class="film__legende film__service" data-legende="consultation" data-pour="organisation" data-ombre>
+      <p class="surtitre">{fo.accueil.surtitre}</p>
+      <p class="film__nom">{fo.accueil.nom}</p>
+      <p class="devise">{fo.accueil.devise}</p>
+      <p class="film__description">{fo.accueil.texte}</p>
+      <p class="film__acces">{fo.accueil.acces}</p>
+      <div class="film__actions">
+        <a class="bouton" href={rendezVousOrganisation}>{organisations.contact.bouton}<span class="visually-hidden"> par email</span></a>
+        <a class="lien" href="#dispositif">Découvrir le dispositif</a>
       </div>
     </div>
 
@@ -132,8 +173,10 @@ const SOURCES = {
   .film__voile, .film__ombre { position: absolute; inset: 0; pointer-events: none; }
   .film__voile { background: var(--noir); opacity: 0.35; }
   .film.est-anime .film__voile { opacity: 0; }
+  /* L'ombre monte jusqu'en haut de l'image : le surtitre des légendes longues tombe sur les fenêtres claires
+     (1,5:1 mesuré le 22/10/2026 avec l'ancienne ombre, qui s'arrêtait à 82 %). */
   .film__ombre {
-    background: linear-gradient(to top, rgba(13, 13, 13, 0.92) 0%, rgba(13, 13, 13, 0.7) 42%, rgba(13, 13, 13, 0) 82%);
+    background: linear-gradient(to top, rgba(13, 13, 13, 0.94) 0%, rgba(13, 13, 13, 0.8) 45%, rgba(13, 13, 13, 0.58) 78%, rgba(13, 13, 13, 0.3) 100%);
     opacity: 0;
   }
 
@@ -154,6 +197,12 @@ const SOURCES = {
   .film__ouverture .surtitre { color: var(--ivoire); opacity: 0.85; }
   .film__lieu { font-size: clamp(40px, 4vw + 18px, 76px); line-height: 1.05; }
   .film__ouverture .film__description { max-width: 30rem; }
+  /* La question d'entrée : « Vous êtes… Une particulière / Une organisation ». */
+  .film__choix { display: grid; justify-items: center; gap: var(--e-3); margin-top: var(--e-5); }
+  .film__question { font-size: var(--t-chapo); font-style: italic; }
+  .film__choix-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); }
+  .film__choix .bouton { min-width: 15rem; }
+  .film__choix .bouton[aria-current='true'] { background: rgba(179, 140, 61, 0.28); border-color: var(--or); }
   .film__indice {
     margin-top: var(--e-6);
     font-family: var(--f-capitales);
@@ -191,7 +240,7 @@ const SOURCES = {
     gap: var(--e-3);
     max-width: min(34rem, calc(100% - 2 * var(--gouttiere) - 56px));
   }
-  .film__service .surtitre { color: var(--ivoire); opacity: 0.85; }  /* l'or manque de contraste sur l'image */
+  .film__service .surtitre { color: var(--ivoire); }  /* l'or manque de contraste sur l'image ; ivoire plein : ≥ 5:1 mesuré */
   .film__nom { font-size: clamp(34px, 2.6vw + 18px, 56px); line-height: 1.08; }
   .film__service .devise { color: var(--ivoire); }
   .film__description { margin-top: var(--e-2); font-size: clamp(19px, 0.4vw + 17px, 22px); line-height: 1.5; color: rgba(244, 238, 232, 0.9); }
@@ -355,6 +404,29 @@ const SOURCES = {
       const cible = document.getElementById('bienvenue');
       cible?.scrollIntoView({ behavior: 'instant' });
       cible?.focus({ preventScroll: true });
+    });
+
+    // Après le choix « Une particulière / Une organisation » : le film avance doucement jusqu'à « Bienvenue ».
+    // avancementPour est l'inverse de tempsPour : le temps du film → la part du défilement.
+    const avancementPour = (t: number) => {
+      const fin = duree || DUREE_FILM;
+      const segments = RYTHME.map(([a, b, poids]) => [a, Math.min(b, fin), poids]).filter(([a, b]) => b > a);
+      const total = segments.reduce((s, [a, b, poids]) => s + (b - a) * poids, 0);
+      let parcouru = 0;
+      for (const [a, b, poids] of segments) {
+        if (t <= b) return (parcouru + (Math.max(t, a) - a) * poids) / total;
+        parcouru += (b - a) * poids;
+      }
+      return 1;
+    };
+    document.addEventListener('pamojah:profil', (e) => {
+      const { lien } = (e as CustomEvent<{ lien: HTMLElement }>).detail;
+      if (!film.contains(lien) || !film.classList.contains('est-anime')) return;
+      e.preventDefault();
+      const [debut, fin] = montage.legendes.bienvenue;
+      const course = film.offsetHeight - window.innerHeight;
+      const haut = film.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: haut + avancementPour((debut + fin) / 2) * course, behavior: 'smooth' });
     });
 
     // Affiche les textes selon l'image du film réellement à l'écran.

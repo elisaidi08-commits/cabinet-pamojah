@@ -1,0 +1,341 @@
+{
+  "surtitre": "Entreprises · Institutions · Organisations",
+  "titre": "Leadership féminin, santé et performance durable",
+  "devise": "Structurer l’ambition, protéger la personne et installer une influence durable dans les organisations",
+  "aiguillage": {
+    "question": "Vous êtes…",
+    "particuliere": "Une particulière",
+    "organisation": "Une organisation",
+    "versOrganisation": "Vous représentez une organisation ?",
+    "versParticuliere": "Vous êtes une particulière ?"
+  },
+  "film": {
+    "salon": {
+      "surtitre": "Executive Leadership & Health",
+      "nom": "Accompagnement individuel",
+      "devise": "Consultations de souveraineté exécutive",
+      "texte": "Des rencontres confidentielles sur le lieu de travail, pour aider les femmes en responsabilité à penser plus clairement, décider avec plus de justesse et exercer leur leadership sans s’abandonner elles-mêmes.",
+      "acces": "Confidentialité · Personnalisation · Exigence"
+    },
+    "reunion": {
+      "surtitre": "Executive Leadership & Health",
+      "nom": "Parcours collectif",
+      "devise": "Six ateliers signature",
+      "texte": "Des ateliers de sensibilisation pour faire évoluer les pratiques et détecter les risques : les actions de prévention doivent dépasser la seule responsabilisation des femmes.",
+      "acces": "Dans vos locaux, en séminaire ou à distance"
+    },
+    "executif": {
+      "surtitre": "Executive Leadership & Health",
+      "nom": "Audit stratégique",
+      "devise": "Audit · Restitution · Feuille de route",
+      "texte": "Un audit de leadership, de santé organisationnelle et de conditions de performance, restitué à la direction avec une feuille de route à 6 ou 12 mois.",
+      "acces": "Restitutions anonymisées, centrées sur les tendances collectives"
+    },
+    "accueil": {
+      "surtitre": "Pour les entreprises et les institutions",
+      "nom": "Executive Leadership & Health",
+      "devise": "Audit · Accompagnement · Parcours collectif",
+      "texte": "Un dispositif d’audit, d’accompagnement individuel et d’intervention collective pour soutenir les femmes en responsabilité dans des environnements exigeants.",
+      "acces": "Pour aller plus loin : le Leadership Lab, 12 mois, 6 à 10 personnes"
+    }
+  },
+  "constat": {
+    "titre": "Les organisations investissent de plus en plus dans le leadership féminin.",
+    "chapo": "Pourtant, les femmes en responsabilité continuent souvent d’évoluer sous des pressions invisibles : charge mentale, exigences de performance, suradaptation, responsabilités multiples, manque de soutien et difficulté à préserver leur santé.",
+    "textes": [
+      "Le Cabinet Pamojah accompagne les entreprises, institutions et organisations qui souhaitent faire du leadership féminin un véritable levier de performance durable.",
+      "À travers des audits, des accompagnements individuels et des dispositifs collectifs, le Cabinet Pamojah intervient sur les enjeux de leadership, de santé mentale, de charge invisible, de souveraineté et de trajectoires professionnelles complexes.",
+      "Nous aidons les organisations à mieux comprendre ce qui fragilise leurs talents féminins, à prévenir l’épuisement et à créer les conditions d’un leadership plus lucide, plus influent et plus durable.",
+      "Notre approche est psychoneurophysiologique. Elle considère la femme dans sa globalité : ses responsabilités, ses ambitions, ses talents, son identité, son corps, son énergie et son environnement de travail."
+    ]
+  },
+  "conviction": {
+    "texte": "Le leadership féminin ne peut être durable si l’organisation demande aux femmes de réussir au prix de leur santé, de leur identité ou de leur équilibre.",
+    "suite": "Au Cabinet Pamojah, nous considérons la santé comme une infrastructure du leadership. Elle influence la capacité à décider, à prendre la parole, à exercer son autorité, à gérer la complexité et à durer dans ses responsabilités."
+  },
+  "expertise": {
+    "texte": "Notre intervention ne consiste pas à demander aux femmes de mieux supporter des environnements déséquilibrés. Elle permet d’identifier les tensions, de renforcer les ressources et d’agir sur les conditions qui favorisent un leadership plus lucide, plus souverain et plus durable.",
+    "intro": "Il s’agit d’une pratique qui associe :",
+    "elements": [
+      "leadership et influence",
+      "santé globale de la femme",
+      "prévention de l’épuisement",
+      "souveraineté personnelle et professionnelle",
+      "trajectoires de carrière complexes",
+      "valorisation des profils multi-talents",
+      "la réalité des femmes africaines et afrodescendantes",
+      "transformation des pratiques individuelles et collectives"
+    ]
+  },
+  "approcheChapo": "Notre cabinet confidentiel intervient là où les enjeux humains sont complexes, sensibles et stratégiques.",
+  "approches": [
+    {
+      "titre": "Une approche clinique",
+      "texte": "Elle s’appuie sur l’expérience de 17 années dans le domaine infirmier et intègre les enjeux de prévention santé, de fatigue, de charge mentale, de récupération et de signaux d’alerte."
+    },
+    {
+      "titre": "Une approche stratégique",
+      "texte": "Elle porte sur le leadership, la prise de décision, l’influence, la trajectoire professionnelle, la visibilité et l’orchestration des talents multiples."
+    },
+    {
+      "titre": "Une approche multiculturelle",
+      "texte": "Elle prend en compte les identités, les héritages, les rapports au pouvoir et les réalités vécues par les femmes issues de la diversité."
+    },
+    {
+      "titre": "Une approche systémique",
+      "texte": "Elle ne réduit pas les difficultés à des fragilités individuelles. Elle analyse également l’organisation du travail, les relations professionnelles, les normes implicites et les conditions d’exercice du leadership."
+    },
+    {
+      "titre": "Une approche durable",
+      "texte": "Elle vise à construire des évolutions qui puissent s’inscrire dans le temps, sans épuisement, renoncement identitaire ni dépendance à une motivation ponctuelle."
+    }
+  ],
+  "organisations": [
+    "entreprises privées",
+    "banques et institutions financières",
+    "grandes écoles et universités",
+    "associations et ONG",
+    "institutions publiques",
+    "ambassades et organisations internationales",
+    "réseaux professionnels féminins",
+    "programmes de leadership féminin",
+    "cabinets de dirigeants et structures d’accompagnement",
+    "directions des ressources humaines et directions de la diversité"
+  ],
+  "publics": [
+    "femmes dirigeantes",
+    "membres de comité de direction",
+    "cadres à haut potentiel",
+    "managers récemment promues",
+    "femmes en transition ou en repositionnement",
+    "talents multi-potentiels dont le potentiel est mal utilisé",
+    "femmes exposées à une forte charge mentale ou à un risque d’épuisement"
+  ],
+  "dispositif": {
+    "nom": "Executive Leadership & Health",
+    "textes": [
+      "Un accompagnement hybride destiné aux entreprises, institutions, réseaux professionnels, programmes de leadership féminin et organisations publiques.",
+      "Un dispositif d’audit, d’accompagnement individuel et d’intervention collective pour soutenir les femmes en responsabilité dans des environnements exigeants, prévenir l’épuisement et renforcer leur capacité d’influence."
+    ],
+    "enjeuxIntro": "Le Cabinet Pamojah intervient lorsque l’organisation souhaite :",
+    "enjeux": [
+      "développer son vivier de femmes leaders",
+      "accompagner la prise de responsabilité des femmes",
+      "prévenir l’épuisement des cadres et dirigeantes",
+      "renforcer la santé mentale au travail",
+      "réduire la charge mentale et émotionnelle",
+      "soutenir les femmes dans les environnements à forte pression",
+      "favoriser une prise de parole plus affirmée",
+      "accompagner les transitions et évolutions professionnelles",
+      "mieux valoriser les profils multi-talents",
+      "améliorer la fidélisation des talents féminins",
+      "créer des espaces de réflexion confidentiels",
+      "faire évoluer les pratiques managériales"
+    ]
+  },
+  "phases": [
+    {
+      "titre": "Audit stratégique",
+      "textes": [
+        "Il s’agit d’un audit de leadership, de santé organisationnelle et de conditions de performance, avec orientation vers des professionnels de santé lorsque la situation le nécessite.",
+        "Il ne s’agit pas d’un diagnostic médical ou d’une évaluation clinique individuelle."
+      ],
+      "listes": [
+        {
+          "titre": "Ce que nous analysons",
+          "elements": [
+            "La place réelle des femmes dans les espaces de décision.",
+            "Les freins à leur progression et à leur visibilité.",
+            "Les sources de surcharge mentale et émotionnelle.",
+            "Les contradictions entre discours de leadership et pratiques managériales.",
+            "Les mécanismes de suradaptation, de silence ou d’hyperperformance.",
+            "Les risques d’épuisement chez les cadres, dirigeantes et hauts potentiels.",
+            "La manière dont l’organisation prend en compte la santé globale des femmes.",
+            "Les besoins spécifiques liés aux différentes étapes de la vie professionnelle et personnelle."
+          ]
+        },
+        {
+          "titre": "Le livrable : un document de synthèse",
+          "elements": [
+            "les forces de l’organisation",
+            "les zones de vigilance",
+            "les facteurs de risque",
+            "les besoins prioritaires",
+            "les recommandations individuelles, collectives et organisationnelles",
+            "une feuille de route à 6 ou 12 mois"
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Accompagnement individuel",
+      "textes": [
+        "Accompagner individuellement les femmes en responsabilité au travers des consultations de souveraineté exécutive.",
+        "Des rencontres confidentielles sur le lieu de travail, pour aider les femmes en responsabilité à penser plus clairement, décider avec plus de justesse et exercer leur leadership sans s’abandonner elles-mêmes."
+      ],
+      "listes": [
+        {
+          "titre": "Les thématiques de travail",
+          "elements": [
+            "Clarifier sa position et son rôle.",
+            "Prendre des décisions sous pression.",
+            "Renforcer sa présence et son influence.",
+            "Préparer une prise de parole à fort enjeu.",
+            "Sortir de l’hyperadaptation.",
+            "Identifier ses signaux de fatigue et ses facteurs de récupération.",
+            "Réguler la charge mentale.",
+            "Restaurer une relation saine à l’ambition.",
+            "Arbitrer entre plusieurs rôles et responsabilités.",
+            "Construire une trajectoire cohérente avec ses talents multiples.",
+            "Préserver sa santé sans renoncer à son niveau d’exigence."
+          ]
+        }
+      ]
+    },
+    {
+      "titre": "Parcours collectif",
+      "textes": [
+        "Les actions de prévention doivent dépasser la seule responsabilisation des femmes.",
+        "Les risques psychosociaux sont liés aux conditions d’emploi, à l’organisation du travail et aux relations professionnelles.",
+        "Parce que l’employeur a l’obligation de protéger la santé physique et mentale des salariés, nous proposons des ateliers de sensibilisation pour faire évoluer les pratiques et détecter les risques."
+      ],
+      "listes": []
+    },
+    {
+      "titre": "Restitution et feuille de route",
+      "textes": [
+        "Une restitution globale remise à la direction, sans informations confidentielles ou nominatives, qui présente :"
+      ],
+      "listes": [
+        {
+          "titre": "",
+          "elements": [
+            "les tendances observées",
+            "les besoins récurrents",
+            "les obstacles systémiques",
+            "les leviers de prévention",
+            "les recommandations managériales",
+            "les priorités pour les six prochains mois",
+            "les indicateurs de suivi"
+          ]
+        }
+      ]
+    }
+  ],
+  "bandeaux": {
+    "atelier": "Un parcours collectif conçu pour votre organisation : six ateliers, et d’autres thématiques possibles.",
+    "consultation": "Chaque dispositif commence par une compréhension de votre contexte et de vos enjeux."
+  },
+  "parcours": {
+    "titre": "Notre parcours signature Leadership féminin durable",
+    "ateliers": [
+      {
+        "titre": "La santé comme infrastructure du leadership",
+        "texte": "Ce que la performance coûte parfois au corps"
+      },
+      {
+        "titre": "Déposer la charge invisible",
+        "texte": "Construire un système qui soutient l’ambition"
+      },
+      {
+        "titre": "Diriger sans se suradapter",
+        "texte": "Légitimité et rapport au pouvoir"
+      },
+      {
+        "titre": "Multi-talents : transformer la dispersion en architecture",
+        "texte": "Construire une trajectoire évolutive"
+      },
+      {
+        "titre": "Décider sous pression",
+        "texte": "Régulation émotionnelle et maintien de la lucidité dans les environnements complexes"
+      },
+      {
+        "titre": "Prévenir l’épuisement et le burn-out sans réduire l’ambition",
+        "texte": "Construire une culture de durabilité individuelle et collective"
+      }
+    ],
+    "note": "Et d’autres thématiques possibles…"
+  },
+  "lab": {
+    "nom": "Le programme Leadership Lab",
+    "question": "Et si nous déployions une démarche complète au sein de votre organisation ?",
+    "textes": [
+      "Une démarche complète pour structurer l’ambition, protéger la personne et installer une influence durable au sein de votre organisation.",
+      "Le Leadership Lab est un programme sur-mesure de 12 mois pour accompagner vos talents féminins dans le développement d’un leadership plus affirmé, lucide et durable."
+    ],
+    "faits": [
+      "12 mois",
+      "Sur-mesure",
+      "Cohorte de 6 à 10 personnes maximum"
+    ]
+  },
+  "modalites": {
+    "intro": "Le Cabinet Pamojah intervient :",
+    "lieux": [
+      "directement dans les locaux du client",
+      "lors de séminaires et de journées managériales",
+      "dans les espaces de formation de l’organisation",
+      "en visioconférence pour certains accompagnements",
+      "dans un format hybride présentiel-distanciel",
+      "auprès de groupes internes ou inter-entreprises"
+    ],
+    "presentiel": "Le présentiel permet d’observer plus finement les dynamiques, de créer un espace de confiance et d’inscrire l’intervention dans la réalité de l’organisation."
+  },
+  "engagements": [
+    {
+      "titre": "Confidentialité",
+      "texte": "Les échanges individuels restent confidentiels. Les restitutions organisationnelles sont anonymisées et centrées sur les tendances collectives."
+    },
+    {
+      "titre": "Personnalisation",
+      "texte": "Aucune intervention n’est conçue comme un atelier standard appliqué indistinctement. Chaque dispositif commence par une compréhension du contexte et des enjeux."
+    },
+    {
+      "titre": "Exigence",
+      "texte": "Les sujets de santé, de leadership et de performance sont traités avec sérieux, profondeur et responsabilité."
+    },
+    {
+      "titre": "Orientation",
+      "texte": "Lorsque la situation relève du soin médical, psychologique ou psychiatrique, une orientation vers les professionnels compétents est recommandée."
+    },
+    {
+      "titre": "Mesure",
+      "texte": "Les interventions peuvent être évaluées à partir d’indicateurs qualitatifs et quantitatifs définis avec l’organisation."
+    }
+  ],
+  "resultats": {
+    "participantesIntro": "À l’issue d’un accompagnement, les participantes peuvent notamment :",
+    "participantes": [
+      "mieux comprendre leurs mécanismes de surcharge",
+      "identifier leurs signaux d’alerte",
+      "renforcer leur capacité de décision",
+      "prendre leur place avec davantage d’assurance",
+      "clarifier leur trajectoire",
+      "mieux mobiliser leurs talents",
+      "poser des limites plus justes",
+      "développer une influence plus cohérente",
+      "préserver leur énergie dans la durée"
+    ],
+    "organisationIntro": "L’organisation peut, quant à elle :",
+    "organisation": [
+      "soutenir la fidélisation et l’engagement",
+      "mieux comprendre les freins rencontrés par ses talents féminins",
+      "inscrire la santé dans sa stratégie de développement humain",
+      "prévenir certaines situations d’épuisement",
+      "renforcer ses dispositifs de leadership",
+      "améliorer l’expérience des femmes à responsabilités",
+      "faire évoluer ses pratiques managériales"
+    ]
+  },
+  "presse": {
+    "media": "BRUNE · n° 109",
+    "titre": "Guérir l’âme et l’esprit pour guérir le corps",
+    "citation": "Je veux mettre en place des programmes éducatifs qui intègrent santé physique, mentale et émotionnelle."
+  },
+  "contact": {
+    "question": "Vous souhaitez renforcer votre politique de leadership féminin, prévenir l’épuisement de vos talents ou concevoir un dispositif adapté à votre organisation ?",
+    "bouton": "Échanger sur votre projet",
+    "brochure": "Télécharger la brochure (PDF, 4 Mo)",
+    "objet": "Executive Leadership & Health — demande de rendez-vous"
+  }
+}

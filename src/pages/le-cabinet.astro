@@ -129,6 +129,10 @@ const cadre = [
           </div>
         ))}
       </div>
+      <p class="organisations">
+        Vous représentez une entreprise, une institution ou une organisation ?
+        <a class="lien" href="/organisations/">Le dispositif Executive Leadership &amp; Health</a>
+      </p>
     </div>
   </section>
 
@@ -207,6 +211,17 @@ const cadre = [
   .profil h3 { padding-top: var(--e-5); border-top: 1px solid var(--or); }
   .profil__situation { margin: var(--e-3) 0 var(--e-5); }
   .profil .liste-filets { margin-top: var(--e-3); font-size: 19px; }
+  .organisations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e-2) var(--e-6);
+    margin-top: var(--e-9);
+    padding-top: var(--e-5);
+    border-top: 1px solid var(--or);
+    font-style: italic;
+  }
+  .organisations .lien { font-style: normal; }
 
   .avertissement { margin-top: var(--e-6); font-size: 17px; color: rgba(244, 238, 232, 0.78); }
   .fin { margin-top: var(--e-9); }

@@ -21,6 +21,13 @@ const titreTexte = (label: string, element = 'Bloc') =>
     itemLabel: (p) => p.fields.titre.value || element,
   });
 
+// Une légende du film : la pièce présente un service.
+const legendeFilm = (piece: string) =>
+  fields.object(
+    { surtitre: ligne('Surtitre'), nom: ligne('Nom'), devise: ligne('Devise'), texte: texte('Texte'), acces: ligne('Ligne finale (en doré)') },
+    { label: piece },
+  );
+
 const programme = (nom: string, fichier: string) =>
   singleton({
     label: `Programme — ${nom}`,
@@ -51,7 +58,7 @@ export default config({
   ui: {
     brand: { name: 'Le Cabinet Pamojah' },
     navigation: {
-      Pages: ['accueil', 'huguette', 'leCabinet', 'laSphere'],
+      Pages: ['accueil', 'huguette', 'leCabinet', 'laSphere', 'organisations'],
       Services: ['consultation', 'bilanDeSoi', 'madameLaCeo', 'leadershipDurable'],
       Contenus: ['articles', 'faq', 'avis'],
       Réglages: ['reglages'],
@@ -214,6 +221,120 @@ export default config({
         inclutTitre: ligne('Titre de la liste des contenus'),
         inclut: liste('Ce que le cercle inclut', 'Élément'),
         acces: texte('Comment elle s’ouvre'),
+      },
+    }),
+
+    organisations: singleton({
+      label: 'Organisations (B2B / B2G)',
+      path: 'src/contenu/organisations',
+      format: { data: 'json' },
+      schema: {
+        surtitre: ligne('Surtitre'),
+        titre: ligne('Titre'),
+        devise: texte('Phrase d’accroche (entre guillemets sur la page)'),
+        aiguillage: fields.object(
+          {
+            question: ligne('Question', 'ex. « Vous êtes… »'),
+            particuliere: ligne('Choix particulière'),
+            organisation: ligne('Choix organisation'),
+            versOrganisation: ligne('Lien vers le parcours organisation (haut de l’accueil)'),
+            versParticuliere: ligne('Lien vers le parcours particulière (haut de la version organisation)'),
+          },
+          { label: 'La question d’entrée (première image du film)' },
+        ),
+        film: fields.object(
+          {
+            salon: legendeFilm('Le salon'),
+            reunion: legendeFilm('La table de réunion'),
+            executif: legendeFilm('Le bureau exécutif'),
+            accueil: legendeFilm('Le bureau d’accueil (dernière pièce)'),
+          },
+          { label: 'Le film, parcours organisation (une légende par pièce)' },
+        ),
+        constat: fields.object(
+          {
+            titre: texte('Titre'),
+            chapo: texte('Chapô'),
+            textes: liste('Paragraphes', 'Paragraphe'),
+          },
+          { label: 'Le constat' },
+        ),
+        conviction: fields.object(
+          { texte: texte('Notre conviction'), suite: texte('Suite') },
+          { label: 'Notre conviction' },
+        ),
+        expertise: fields.object(
+          { texte: texte('Texte'), intro: ligne('Introduction de la liste'), elements: liste('Une pratique qui associe', 'Élément') },
+          { label: 'Notre expertise' },
+        ),
+        approcheChapo: texte('Notre approche : chapô'),
+        approches: titreTexte('Les approches', 'Approche'),
+        organisations: liste('Nos offres s’adressent aux', 'Organisation'),
+        publics: liste('Conçues spécifiquement pour les', 'Public'),
+        dispositif: fields.object(
+          {
+            nom: ligne('Nom du dispositif'),
+            textes: liste('Présentation', 'Paragraphe'),
+            enjeuxIntro: ligne('Pour quels enjeux : introduction'),
+            enjeux: liste('Pour quels enjeux', 'Enjeu'),
+          },
+          { label: 'Le dispositif' },
+        ),
+        phases: fields.array(
+          fields.object({
+            titre: ligne('Titre'),
+            textes: liste('Paragraphes', 'Paragraphe'),
+            listes: fields.array(
+              fields.object({ titre: ligne('Titre de la liste (facultatif)'), elements: liste('Éléments', 'Élément') }),
+              { label: 'Listes', itemLabel: (p) => p.fields.titre.value || 'Liste' },
+            ),
+          }),
+          { label: 'Les phases (une image par phase, dans l’ordre, sauf la dernière)', itemLabel: (p) => p.fields.titre.value || 'Phase' },
+        ),
+        bandeaux: fields.object(
+          { atelier: texte('Bandeau vidéo après les ateliers'), consultation: texte('Bandeau vidéo après les engagements') },
+          { label: 'Les bandeaux vidéo (phrase au-dessus du bouton)' },
+        ),
+        parcours: fields.object(
+          { titre: ligne('Titre'), ateliers: titreTexte('Ateliers', 'Atelier'), note: ligne('Note finale') },
+          { label: 'Le parcours collectif (ateliers)' },
+        ),
+        lab: fields.object(
+          {
+            nom: ligne('Nom'),
+            question: texte('Question'),
+            textes: liste('Paragraphes', 'Paragraphe'),
+            faits: liste('En bref', 'Fait'),
+          },
+          { label: 'Le Leadership Lab' },
+        ),
+        modalites: fields.object(
+          { intro: ligne('Introduction'), lieux: liste('Où nous intervenons', 'Lieu'), presentiel: texte('Le présentiel') },
+          { label: 'Modalités d’intervention' },
+        ),
+        engagements: titreTexte('Nos engagements', 'Engagement'),
+        resultats: fields.object(
+          {
+            participantesIntro: texte('Les participantes : introduction'),
+            participantes: liste('Les participantes', 'Résultat'),
+            organisationIntro: texte('L’organisation : introduction'),
+            organisation: liste('L’organisation', 'Résultat'),
+          },
+          { label: 'Ce que votre organisation peut attendre' },
+        ),
+        presse: fields.object(
+          { media: ligne('Journal et numéro'), titre: ligne('Titre du portrait (affiché entre guillemets)'), citation: texte('Citation') },
+          { label: 'Dans la presse' },
+        ),
+        contact: fields.object(
+          {
+            question: texte('Question finale'),
+            bouton: ligne('Libellé du bouton (haut de page, bandeaux, Leadership Lab, fin de page, film)'),
+            brochure: ligne('Libellé du lien de la brochure'),
+            objet: ligne('Objet de l’email prérempli'),
+          },
+          { label: 'Prendre rendez-vous' },
+        ),
       },
     }),
 

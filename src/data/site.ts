@@ -30,6 +30,10 @@ export const nav = [
   { href: '/la-sphere/', label: 'La Sphère' },
 ];
 
+// La page des organisations (B2B / B2G) : dans le menu plein écran et le pied de page, pas dans la barre
+// du haut, où un septième lien ferait passer le bouton de réservation sur deux lignes dès 1440 px.
+export const navOrganisations = { href: '/organisations/', label: 'Organisations' };
+
 export const legal = [
   { href: '/mentions-legales/', label: 'Mentions légales' },
   { href: '/confidentialite/', label: 'Confidentialité et cookies' },

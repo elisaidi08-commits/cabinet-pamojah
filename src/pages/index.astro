@@ -11,6 +11,8 @@ import Citations from '../components/Citations.astro';
 import CartesServices from '../components/CartesServices.astro';
 import Faq from '../components/Faq.astro';
 import Cercles from '../components/Cercles.astro';
+import Organisations from '../components/Organisations.astro';
+import { organisations } from '../data/organisations';
 import { faqAccueil } from '../data/faq';
 import { avis } from '../data/avis';
 import { site, disclaimer, citer } from '../data/site';
@@ -33,8 +35,12 @@ const axeFin = coupe > 0 ? a.services.axe.slice(coupe + 3) : '';
 <Base faq={faqAccueil} description="Le Cabinet Pamojah, clinique du leadership multi-talents pour les femmes leaders africaines et afro-descendantes. Consultation d’Axe en visio, 75 min.">
   <FilmEntree slot="avant-entete" />
 
+  <!-- Sous le film, deux versions de l'accueil : particulière (par défaut) et organisation (data-pour). -->
+  <div id="bienvenue" class="bienvenue" tabindex="-1">
+  <div data-pour="particuliere">
+
   <!-- 1. Le Parvis : la phrase-miroir -->
-  <section id="bienvenue" class="parvis fond-noir" tabindex="-1">
+  <section class="parvis fond-noir">
     <div class="conteneur parvis__grille">
       <div class="parvis__texte">
         <span class="surtitre">{a.parvis.surtitre}</span>
@@ -45,6 +51,9 @@ const axeFin = coupe > 0 ? a.services.axe.slice(coupe + 3) : '';
           <a class="bouton" href="/consultation-axe/#reserver">Réserver ma Consultation d’Axe</a>
           <a class="lien" href="#vestibule">Entrer dans le cabinet</a>
         </div>
+        <p class="parvis__aiguillage">
+          <a class="lien" href="/organisations/" data-choisir-profil="organisation" data-sur-place data-annonce="Parcours organisation : l’accueil présente le dispositif pour les organisations.">{organisations.aiguillage.versOrganisation}</a>
+        </p>
       </div>
       <ul class="promesse" aria-label="Notre promesse">
         {a.parvis.promesse.map((l) => <li>{l}</li>)}
@@ -240,6 +249,11 @@ const axeFin = coupe > 0 ? a.services.axe.slice(coupe + 3) : '';
       </div>
     </div>
   </section>
+  </div>
+  <div data-pour="organisation">
+    <Organisations accueil />
+  </div>
+  </div>
 </Base>
 
 <style>
@@ -249,7 +263,8 @@ const axeFin = coupe > 0 ? a.services.axe.slice(coupe + 3) : '';
 
   /* 1. Parvis */
   .parvis { padding-block: var(--e-10) var(--section); }
-  .parvis:focus { outline: none; }
+  .bienvenue:focus { outline: none; }
+  .parvis__aiguillage { margin-top: var(--e-6); }
   .parvis__grille {
     display: grid;
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);

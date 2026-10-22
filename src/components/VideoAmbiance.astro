@@ -1,0 +1,95 @@
+---
+// Une photo qui s'anime : la vidéo se fond dessus quand son bloc approche de l'écran, après le premier geste
+// de la visiteuse (comme les vidéos d'ambiance des programmes), et se met en pause hors de l'écran.
+// Jamais en mouvement réduit, en économie de données ni en 2G/3G ; si la lecture est refusée, la photo reste.
+// Un bloc masqué (parcours de l'autre profil, data-pour) n'approche jamais de l'écran : rien n'est chargé.
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+import { empreinte } from '../data/fichiers';
+
+interface Props {
+  image: ImageMetadata;
+  video: string;         // chemin dans public/, ex. /film/org-escalier.mp4
+  videoTel?: string;     // version verticale pour téléphone
+  alt?: string;
+  position?: string;     // cadrage (object-position), le même pour la photo et la vidéo
+  eager?: boolean;       // haut de page : la photo se charge tout de suite
+  // false : la scène se joue une fois et reste sur sa dernière image (scènes avec un mouvement de caméra,
+  // qu'une boucle ferait sauter) ; elle reprend du début quand le bloc revient à l'écran.
+  boucle?: boolean;
+}
+const { image, video, videoTel, alt = '', position = '50% 50%', eager = false, boucle = true } = Astro.props;
+---
+<div class="ambiance" data-video-ambiance data-video={empreinte(video)} data-video-tel={videoTel && empreinte(videoTel)} style={`--cadrage: ${position}`}>
+  <Photo
+    src={image}
+    alt={alt}
+    widths={[768, 1280, 1920, 2400]}
+    sizes="100vw"
+    class="ambiance__image"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  <video class="ambiance__video" muted loop={boucle} playsinline preload="none" aria-hidden="true"></video>
+</div>
+
+<style>
+  .ambiance { position: absolute; inset: 0; overflow: hidden; }
+  .ambiance :global(.ambiance__image),
+  .ambiance__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--cadrage); }
+  .ambiance__video { opacity: 0; transition: opacity 900ms var(--courbe); }
+  .ambiance__video.est-visible { opacity: 1; }
+</style>
+
+<script>
+  const blocs = [...document.querySelectorAll<HTMLElement>('[data-video-ambiance]')];
+  const connexion = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const permise =
+    !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !(connexion?.saveData || /(^|-)(2g|3g)$/.test(connexion?.effectiveType ?? ''));
+
+  if (blocs.length && permise) {
+    const vertical = matchMedia('(max-width: 860px) and (orientation: portrait)').matches;
+    const proches = new Set<HTMLElement>();
+    let geste = false;
+
+    const lancer = (bloc: HTMLElement) => {
+      const video = bloc.querySelector<HTMLVideoElement>('video');
+      if (!video) return;
+      if (!video.getAttribute('src')) {
+        const source = (vertical && bloc.dataset.videoTel) || bloc.dataset.video;
+        if (!source) return;
+        video.addEventListener('playing', () => video.classList.add('est-visible'), { once: true });
+        video.src = source;
+      }
+      if (video.ended) video.currentTime = 0;   // scène jouée une fois : elle reprend en revenant à l'écran
+      video.play().catch(() => {});   // refusée (économie d'énergie) : la photo reste, sans bruit
+    };
+
+    const guet = new IntersectionObserver(
+      (entrees) => {
+        for (const e of entrees) {
+          const bloc = e.target as HTMLElement;
+          if (e.isIntersecting) {
+            proches.add(bloc);
+            if (geste) lancer(bloc);
+          } else {
+            proches.delete(bloc);
+            bloc.querySelector('video')?.pause();
+          }
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    blocs.forEach((b) => guet.observe(b));
+
+    const auPremierGeste = () => {
+      if (geste) return;
+      geste = true;
+      proches.forEach(lancer);
+    };
+    for (const g of ['scroll', 'touchstart', 'pointerdown', 'keydown'] as const) {
+      window.addEventListener(g, auPremierGeste, { once: true, passive: true });
+    }
+  }
+</script>
