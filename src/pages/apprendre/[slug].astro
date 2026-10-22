@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import PageTexte from '../../layouts/PageTexte.astro';
+import { resume } from '../../data/site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.brouillon);
@@ -11,7 +12,7 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const date = article.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<PageTexte title={article.data.titre} description={article.data.resume} surtitre={`${article.data.theme} · ${date}`}>
+<PageTexte title={article.data.titre} description={resume(article.data.resume)} surtitre={`${article.data.theme} · ${date}`}>
   <p slot="chapo" class="chapo chapo-article">{article.data.resume}</p>
   <Content />
   <aside class="fin-article">
