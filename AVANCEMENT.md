@@ -33,6 +33,19 @@ Elles remplacent les décisions du 18/09/2026 et priment en cas de conflit avec 
 - **Décor à venir** : un hôtel particulier parisien, maison de famille confidentielle et cocooning luxueux. Les images actuelles restent en place ; chaque service porte son image dans `src/data/services.ts`, avec le décor cible en commentaire (une ligne à changer le moment venu).
 - **La page de l'architecte est écrite à la 3e personne**, à l'exception de la citation signée.
 
+## Parcours organisation immersif (29/10/2026)
+
+Demande de Sady : sur la page Organisations, l'en-tête proposait encore les pages des particulières. Le parcours organisation (B2B / B2G) a désormais sa propre navigation ; on ne rejoint les particulières que par le pied de page. Branche `navigation-organisations`.
+
+| Fait | Où |
+|---|---|
+| **En-tête et menu plein écran** en profil organisation : Le constat · L'approche · Le dispositif · Les ateliers · Leadership Lab · Résultats (sections de la page Organisations, sur place sur l'accueil et sur la page, sinon vers `/organisations/#…`). Le logo et « Accueil » mènent à `/organisations/` | `data/organisations.ts` (`navOrganisation`), `components/Header.astro` |
+| **Pied de page** en profil organisation : colonne « Executive Leadership & Health » (mêmes sections) et, à la place de « Réserver », « Vous êtes une particulière ? · Entrer dans le cabinet » : le seul lien vers les particulières, qui fait aussi changer de profil | `components/Footer.astro` |
+| **Arriver sur `/organisations/` fait toujours passer en profil organisation**, même après avoir choisi « Une particulière » (avant : seulement sans choix préalable). Posé dès le HTML (fonctionne sans JavaScript) et réappliqué au retour arrière | `layouts/Base.astro` |
+| Le lien « Vous êtes une particulière ? » du haut de la section Organisations est retiré (page et accueil) : il est dans le pied de page | `components/Organisations.astro` |
+
+Vérifié dans le navigateur (1440, 1280, 1180, 1081 et 390 px) : parcours particulière → Organisations → pied de page → accueil des particulières → retour arrière ; L'architecte et l'accueil en profil organisation ; ancres jusqu'à leur section ; menu téléphone ; sans JavaScript. Aucun défilement horizontal. Entre 1081 et 1240 px, le bouton de l'en-tête passe sur deux lignes, en profil particulière comme organisation (déjà le cas avant ce changement).
+
 ## Vidéos et appels à l'action de la section Organisations (22/10/2026)
 
 Demande de Sady : des vidéos ultra réalistes pour la section B2B/B2G et des appels à l'action clairs. Spec : `docs/superpowers/specs/2026-10-22-videos-et-cta-organisations-design.md` · plan : `docs/superpowers/plans/2026-10-22-videos-et-cta-organisations.md`.

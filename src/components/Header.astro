@@ -3,26 +3,35 @@
 // Sur l'accueil il est placé après le film : il n'apparaît qu'une fois le film traversé.
 // Sur téléphone, le bouton de réservation vit ici (version courte « Réserver ») plutôt que dans une barre fixe
 // en bas de l'écran, jugée trop présente pendant la lecture (Sady, 18/09/2026).
+// Le logo, la navigation et le bouton suivent le profil de la visite (data-pour) : en parcours organisation,
+// rien ne mène aux pages des particulières (on les retrouve par le pied de page).
 import Logo from './Logo.astro';
 import { nav, navOrganisations, site } from '../data/site';
-import { rendezVousOrganisation } from '../data/organisations';
+import { accueilOrganisation, navOrganisation, rendezVousOrganisation } from '../data/organisations';
 
 const current = Astro.url.pathname;
 const navMenu = [...nav, navOrganisations];
+const navB2B = navOrganisation(current);
 ---
 <header class="entete" data-entete>
   <div class="conteneur entete__rang">
-    <a class="entete__logo" href="/" aria-label="Le Cabinet Pamojah, accueil">
+    <a class="entete__logo" data-pour="particuliere" href="/" aria-label="Le Cabinet Pamojah, accueil">
+      <Logo variant="horizontal" decorative />
+    </a>
+    <a class="entete__logo" data-pour="organisation" href={accueilOrganisation} aria-label="Le Cabinet Pamojah, accueil des organisations">
       <Logo variant="horizontal" decorative />
     </a>
 
     <nav class="entete__nav" aria-label="Navigation principale">
-      <ul>
+      <ul data-pour="particuliere">
         {nav.map((item) => (
           <li>
             <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
+      </ul>
+      <ul data-pour="organisation">
+        {navB2B.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
       </ul>
     </nav>
 
@@ -49,9 +58,13 @@ const navMenu = [...nav, navOrganisations];
     <button class="menu__fermer" type="button" data-ferme-menu>Fermer</button>
   </div>
   <nav aria-label="Menu principal">
-    <ul class="menu__liens">
+    <ul class="menu__liens" data-pour="particuliere">
       <li><a href="/">Accueil</a></li>
       {navMenu.map((item) => <li><a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a></li>)}
+    </ul>
+    <ul class="menu__liens" data-pour="organisation">
+      <li><a href={accueilOrganisation} aria-current={current === accueilOrganisation ? 'page' : undefined}>Accueil</a></li>
+      {navB2B.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
     </ul>
   </nav>
   <div class="menu__bas">

@@ -1,7 +1,7 @@
 ---
 // Le contenu de la page Organisations (B2B / B2G), réutilisé sous le film de l'accueil pour le profil « organisation ».
-// accueil : l'entrée garde la colonne des phases (comme le Parvis de la version particulière) et le changement
-// de parcours se fait sur place.
+// accueil : l'entrée garde la colonne des phases (comme le Parvis de la version particulière).
+// Aucun lien vers les particulières ici : le parcours organisation est immersif, on en sort par le pied de page.
 // Textes : src/contenu/organisations.json (« Organisations (B2B / B2G) » dans l'administration).
 // Images et vidéos : l'hôtel particulier, générées en octobre 2026 avec OpenArt (03_ASSETS_VISUELS/organisations-b2b-b2g) ;
 // les personnes sont générées, jamais présentées comme des clientes ni comme Huguette.
@@ -66,13 +66,6 @@ const approchesCourtes = o.approches
         <a class="lien" href="#dispositif">Découvrir le dispositif</a>
       </div>
       <p class="brochure"><a class="lien" href={brochure} download>{o.contact.brochure}</a></p>
-      <p class="aiguillage">
-        {accueil ? (
-          <a class="lien" href="/" data-choisir-profil="particuliere" data-sur-place data-annonce="Parcours particulière : l’accueil présente les accompagnements.">{o.aiguillage.versParticuliere}</a>
-        ) : (
-          <a class="lien" href="/" data-choisir-profil="particuliere">{o.aiguillage.versParticuliere}</a>
-        )}
-      </p>
       </div>
       {/* Sur l'accueil, sans photo : les phases en colonne, comme la promesse du Parvis de la version particulière. */}
       {accueil && (
@@ -241,7 +234,7 @@ const approchesCourtes = o.approches
     </div>
   </section>
 
-  <section class="lab" aria-labelledby="lab-titre">
+  <section class="lab" id="leadership-lab" aria-labelledby="lab-titre">
     <VideoAmbiance image={fenetre} video="/film/org-lab.mp4" videoTel="/film/org-lab-tel.mp4" position="66% 50%" />
     <div class="lab__voile" aria-hidden="true"></div>
     <div class="conteneur lab__texte">
@@ -376,7 +369,6 @@ const approchesCourtes = o.approches
   .entree__devise { max-width: 40rem; font-size: var(--t-chapo); font-style: italic; line-height: 1.4; }
   .entree__texte .faits { max-width: 46rem; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-7); }
-  .aiguillage { margin-top: var(--e-6); }
   .brochure { margin-top: var(--e-4); }
   .entree__grille {
     display: grid;

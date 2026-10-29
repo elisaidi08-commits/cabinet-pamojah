@@ -1,20 +1,33 @@
 ---
+// Deux versions selon le profil de la visite (data-pour). En parcours organisation, le pied de page est
+// le seul endroit qui mène aux particulières : un lien, qui fait aussi changer de profil.
 import Logo from './Logo.astro';
 import { disclaimer, legal, nav, navOrganisations, site } from '../data/site';
+import { accueilOrganisation, navOrganisation, organisations } from '../data/organisations';
 
 const annee = new Date().getFullYear();
+const navB2B = navOrganisation(Astro.url.pathname);
 ---
 <footer class="pied fond-noir">
   <div class="conteneur">
     <div class="pied__haut">
-      <a class="pied__logo" href="/" aria-label="Le Cabinet Pamojah, accueil">
+      <a class="pied__logo" data-pour="particuliere" href="/" aria-label="Le Cabinet Pamojah, accueil">
+        <Logo variant="principal" decorative />
+      </a>
+      <a class="pied__logo" data-pour="organisation" href={accueilOrganisation} aria-label="Le Cabinet Pamojah, accueil des organisations">
         <Logo variant="principal" decorative />
       </a>
 
-      <nav class="pied__col" aria-label="Pied de page">
+      <nav class="pied__col" data-pour="particuliere" aria-label="Pied de page">
         <p class="surtitre">Le cabinet</p>
         <ul>
           {[...nav, navOrganisations].map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav class="pied__col" data-pour="organisation" aria-label="Pied de page">
+        <p class="surtitre">{organisations.dispositif.nom}</p>
+        <ul>
+          {navB2B.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
       </nav>
 
@@ -27,9 +40,13 @@ const annee = new Date().getFullYear();
         </ul>
       </div>
 
-      <div class="pied__col pied__action">
+      <div class="pied__col pied__action" data-pour="particuliere">
         <p class="surtitre">Toutes les portes s’ouvrent par la {site.consultation.name}</p>
         <a class="bouton" href="/consultation-axe/#reserver" aria-label={`Réserver ma ${site.consultation.name}`}>Réserver</a>
+      </div>
+      <div class="pied__col pied__action" data-pour="organisation">
+        <p class="surtitre">{organisations.aiguillage.versParticuliere}</p>
+        <a class="lien" href="/" data-choisir-profil="particuliere">Entrer dans le cabinet</a>
       </div>
     </div>
 
@@ -61,14 +78,14 @@ const annee = new Date().getFullYear();
 
   .pied__col ul { margin: var(--e-4) 0 0; padding: 0; list-style: none; }
   .pied__col li + li { margin-top: 6px; }
-  .pied__col a:not(.bouton) {
+  .pied__col a:not(.bouton, .lien) {
     display: inline-block;
     padding: 4px 0;
     text-decoration: none;
     font-size: 19px;
   }
-  .pied__col a:not(.bouton):hover, .pied__col a:not(.bouton):focus-visible { color: var(--or); }
-  .pied__action .bouton { margin-top: var(--e-4); }
+  .pied__col a:not(.bouton, .lien):hover, .pied__col a:not(.bouton, .lien):focus-visible { color: var(--or); }
+  .pied__action .bouton, .pied__action .lien { margin-top: var(--e-4); }
 
   .pied__signature {
     text-align: center;

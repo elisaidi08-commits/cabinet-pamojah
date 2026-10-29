@@ -66,22 +66,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 // Au lancement : variable d'environnement PUBLIC_INDEXER=oui sur Vercel.
 const indexable = import.meta.env.PUBLIC_INDEXER === 'oui';
 const hasBefore = Astro.slots.has('avant-entete');
+// Sur la page Organisations, le profil organisation est posé dès le HTML : l'en-tête B2B s'affiche même sans JavaScript.
+const pageOrganisations = Astro.url.pathname.startsWith('/organisations');
 ---
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-profil={pageOrganisations ? 'organisation' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Sans JavaScript, les textes à apparition restent visibles. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <!-- Le profil de la visite, appliqué avant l'affichage (pas de clignotement du bouton de l'en-tête).
-         Arrivée directe sur la page Organisations sans choix préalable : profil organisation. -->
+    <!-- Le profil de la visite, appliqué avant l'affichage (pas de clignotement de l'en-tête).
+         La page Organisations est l'entrée du parcours organisation : y arriver fait toujours passer en profil organisation,
+         pour que l'en-tête ne propose jamais les pages des particulières sur la page B2B.
+         Retour arrière (page restaurée par le navigateur) : le profil est réappliqué, il a pu changer entre-temps. -->
     <script is:inline>
-      try {
-        var profil = sessionStorage.getItem('pamojah-profil');
-        if (!profil && location.pathname.indexOf('/organisations') === 0) sessionStorage.setItem('pamojah-profil', (profil = 'organisation'));
-        if (profil === 'organisation') document.documentElement.dataset.profil = 'organisation';
-      } catch (e) {}
+      (function () {
+        var applique = function () {
+          var profil = location.pathname.indexOf('/organisations') === 0 ? 'organisation' : null;
+          try {
+            if (profil) sessionStorage.setItem('pamojah-profil', profil);
+            else profil = sessionStorage.getItem('pamojah-profil');
+          } catch (e) {}
+          if (profil === 'organisation') document.documentElement.dataset.profil = 'organisation';
+          else delete document.documentElement.dataset.profil;
+        };
+        applique();
+        addEventListener('pageshow', function (e) { if (e.persisted) applique(); });
+      })();
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -140,7 +152,8 @@ const hasBefore = Astro.slots.has('avant-entete');
       }
 
       // Le choix « Une particulière / Une organisation » : mémorisé pour la visite, appliqué à tout le site.
-      // data-sur-place : le changement se fait sans quitter la page (film, haut de l'accueil) ; sinon le lien suit son adresse.
+      // data-sur-place : le changement se fait sans quitter la page (film, haut de l'accueil) ; sinon le lien suit son adresse
+      // et la page quittée reste telle quelle (pas de bascule visible de l'en-tête juste avant de partir).
       const choixFait = () => {
         try { return Boolean(sessionStorage.getItem('pamojah-profil')); } catch { return false; }
       };
@@ -157,11 +170,11 @@ const hasBefore = Astro.slots.has('avant-entete');
         if (!lien) return;
         const profil = lien.dataset.choisirProfil === 'organisation' ? 'organisation' : 'particuliere';
         try { sessionStorage.setItem('pamojah-profil', profil); } catch {}
+        if (!lien.hasAttribute('data-sur-place')) return;
+        e.preventDefault();
         if (profil === 'organisation') document.documentElement.dataset.profil = 'organisation';
         else delete document.documentElement.dataset.profil;
         marquerChoix();
-        if (!lien.hasAttribute('data-sur-place')) return;
-        e.preventDefault();
         const annonce = document.querySelector<HTMLElement>('[data-annonce-profil]');
         if (annonce) annonce.textContent = lien.dataset.annonce ?? '';
         // Le film peut prendre la suite (il avance jusqu'à « Bienvenue ») ; sinon on va au début de l'accueil.
