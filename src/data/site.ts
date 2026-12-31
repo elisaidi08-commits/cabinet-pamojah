@@ -1,7 +1,6 @@
 // Informations partagées par toutes les pages.
 // Les coordonnées se modifient dans l'administration (« Coordonnées et réglages » → src/contenu/reglages.json).
-// ⚠️ À confirmer avec la cliente : le domaine (lecabinetpamojah.com sur la carte de visite,
-// cabinetpamojah.com dans l'adresse email).
+// L'adresse du site (www.cabinetpamojah.pro) se règle dans astro.config.mjs ; l'email reste sur cabinetpamojah.com.
 import reglages from '../contenu/reglages.json';
 
 export const site = {

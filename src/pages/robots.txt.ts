@@ -3,9 +3,6 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const ouvert = import.meta.env.PUBLIC_INDEXER === 'oui';
-  const corps = ouvert
-    ? `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', site)}\n`
-    : 'User-agent: *\nAllow: /\n';
+  const corps = `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', site)}\n`;
   return new Response(corps, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

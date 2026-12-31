@@ -7,8 +7,8 @@
 
 | | |
 |---|---|
-| **Site** | https://cabinet-pamojah.vercel.app (fermé aux moteurs de recherche jusqu'au lancement) |
-| **Administration** | https://cabinet-pamojah.vercel.app/keystatic — à activer (voir `ADMIN.md`) |
+| **Site** | https://www.cabinetpamojah.pro (fermé aux moteurs de recherche jusqu'au lancement) |
+| **Administration** | https://www.cabinetpamojah.pro/keystatic — à activer (voir `ADMIN.md`) |
 | **Code** | dépôt privé https://github.com/elisaidi08-commits/cabinet-pamojah |
 | **Hébergement** | Vercel, projet `cabinet-pamojah` (compte elisaidi08-5994) ; chaque envoi sur la branche `main` remet le site en ligne automatiquement |
 
@@ -330,7 +330,7 @@ Relecture du code, des textes et tests dans Brave et Safari iPhone (6 largeurs d
 - **Navigation** : l'en-tête ne réapparaît plus en scroll lent ; menu mobile : page courante signalée, état ouvert/fermé annoncé ; anneau de focus visible sur fond noir ; bandeau cookies rouvert au clavier (focus dedans, Échap, retour du focus).
 - **Sans JavaScript** : tous les textes s'affichent (ils restaient invisibles).
 - **Textes** : espace manquante (« d'Axe.C'est »), grammaire (page Le Cabinet, article, Consultation, page de l'architecte), **typographie française** automatique sur tout le site (espaces insécables avant : ; ? ! et dans « »), titres et descriptions pour les moteurs de recherche (nom d'Huguette dans le titre de sa page, descriptions ≤ 160 signes), bouton du pied de page (texte doré sur doré au survol).
-- **Partage et cache** : l'image d'aperçu et l'adresse canonique pointaient vers l'ancien site (lecabinetpamojah.com) → elles suivent maintenant le domaine de production Vercel ; les fichiers du site sont mis en cache par les navigateurs ; en-têtes de sécurité ajoutés (`vercel.json`).
+- **Partage et cache** : l'image d'aperçu et l'adresse canonique pointaient vers l'ancien site → elles utilisent maintenant https://www.cabinetpamojah.pro, fixé dans `astro.config.mjs` ; les fichiers du site sont mis en cache par les navigateurs ; en-têtes de sécurité ajoutés (`vercel.json`).
 - **Robustesse du contenu** : guillemets tapés en double, section d'avis ou d'articles vide, portrait en .JPG, texte de FAQ contenant « < » : tout est géré.
 
 Vérifié : 0 violation d'accessibilité (axe, 13 pages), aucun défilement horizontal de 320 à 1920 px, film iPhone toujours fonctionnel.
@@ -365,10 +365,10 @@ Ce sont ses mots ; rien n'a été changé sans son accord. La mention « qui aid
 
 1. **Mentions légales** : raison sociale, adresse du siège, SIRET (seuls champs « À compléter » restants, dans les mentions légales et la page Confidentialité).
 2. **Politique d'annulation, de report et de remboursement** : un projet complet est en ligne depuis le 28/09/2026 (page Conditions de la Consultation) — à faire relire par un juriste et valider par Huguette.
-3. **Le domaine** : `lecabinetpamojah.com` (carte de visite) ou `cabinetpamojah.com` (email, Calendly).
+3. **Le domaine** : réglé, le site est sur `www.cabinetpamojah.pro` (l'email reste sur `cabinetpamojah.com`). La carte de visite porte encore l'ancienne adresse.
 4. **Portrait d'Huguette** (shooting) : la page L'architecte est prête à l'accueillir.
 5. **Validation des textes** : les textes ynn design (« en attente de validation finale »), la page La Sphère et les 3 articles de départ, composés à partir de ses propres textes.
-6. **Calendly** : régler la redirection après réservation vers `https://<domaine>/confirmation/` ; les couleurs du module intégré nécessitent un abonnement Calendly payant.
+6. **Calendly** : régler la redirection après réservation vers `https://www.cabinetpamojah.pro/confirmation/` ; les couleurs du module intégré nécessitent un abonnement Calendly payant.
 7. **Le libellé du bouton** : « Réserver ma Consultation d'Axe » (site) ou « Demander… » (brochure ynn).
 
 ## Points ouverts côté production

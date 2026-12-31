@@ -6,9 +6,9 @@ import vercel from '@astrojs/vercel';
 import typographie from './typographie.mjs';
 
 // Le site est statique (pages pré-construites) ; seul l'espace d'administration /keystatic tourne sur le serveur Vercel.
-// Adresse publique : le domaine de production déclaré sur Vercel (cabinet-pamojah.vercel.app aujourd'hui,
-// le nom de domaine définitif dès qu'il y est ajouté), pour que les liens canoniques et les aperçus de partage fonctionnent.
-const adresse = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://lecabinetpamojah.com';
+// Adresse publique du site, pour les liens canoniques, le plan du site et les aperçus de partage.
+// Fixée ici, et non lue dans VERCEL_PROJECT_PRODUCTION_URL : Vercel peut y renvoyer un autre domaine rattaché au projet.
+const adresse = 'https://www.cabinetpamojah.pro';
 
 export default defineConfig({
   site: adresse,
