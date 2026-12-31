@@ -53,4 +53,4 @@ En ligne, tant que rien n'est activé, `/keystatic` affiche « L'administration 
 | Variable | Rôle |
 |---|---|
 | `PUBLIC_INDEXER` = `oui` | **Au lancement officiel seulement** : ouvre le site aux moteurs de recherche (sinon `noindex` partout et robots.txt fermé). |
-| Web Analytics | À activer dans Vercel → projet → *Analytics* : la mesure d'audience ne se déclenche qu'après l'accord de la visiteuse (bandeau cookies). |
+| Mesure d'audience | Google Analytics (`G-EQVZ62EZ3P`, dans `src/components/Consentement.astro`), chargé après l'accord de la visiteuse et seulement sur www.cabinetpamojah.pro. Ne pas activer Web Analytics dans Vercel : ce serait un doublon. |

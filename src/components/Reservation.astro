@@ -110,6 +110,9 @@ const url = calendly.href;
   // Calendly signale une réservation confirmée : on passe à la page de confirmation.
   window.addEventListener('message', (e) => {
     if (e.origin !== 'https://calendly.com') return;
-    if (e.data?.event === 'calendly.event_scheduled') window.location.href = '/confirmation/';
+    if (e.data?.event !== 'calendly.event_scheduled') return;
+    // La page de confirmation compte la réservation une seule fois grâce à ce repère.
+    try { sessionStorage.setItem('pamojah-reservation', 'a-compter'); } catch {}
+    window.location.href = '/confirmation/';
   });
 </script>

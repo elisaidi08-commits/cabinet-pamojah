@@ -1,6 +1,6 @@
 ---
 // Politique de confidentialité et cookies. Décrit le fonctionnement réel du site :
-// aucun cookie ni mesure d'audience déposés par le site, polices hébergées sur le site,
+// Google Analytics chargé uniquement après accord, polices hébergées sur le site,
 // Calendly (et Stripe) chargés uniquement quand la visiteuse ouvre le calendrier. À relire par un juriste.
 import PageTexte from '../layouts/PageTexte.astro';
 import { site } from '../data/site';
@@ -23,7 +23,12 @@ const aCompleter = (champ: string) => `<span class="a-completer">À compléter :
     en un clic et avec la même facilité, deux catégories. Sans choix de votre part, tout est refusé.
   </p>
   <ul>
-    <li><strong>Mesure d’audience</strong> : Vercel Analytics, qui produit des statistiques de visite agrégées et anonymes, sans cookie.</li>
+    <li>
+      <strong>Mesure d’audience</strong> : Google Analytics, qui nous aide à comprendre la fréquentation du site (pages vues, provenance,
+      type d’appareil, zone géographique approximative, réservations confirmées). Avec votre accord seulement, il dépose les cookies
+      <strong>_ga</strong> et <strong>_ga_EQVZ62EZ3P</strong>, conservés 13 mois au plus. Les fonctions publicitaires sont désactivées.
+      Si vous retirez votre accord, la mesure s’arrête et ces cookies sont effacés.
+    </li>
     <li><strong>Services externes</strong> : affichage automatique du calendrier de réservation Calendly (et du paiement Stripe), qui peuvent déposer leurs propres cookies.</li>
   </ul>
   <p>
@@ -62,13 +67,14 @@ const aCompleter = (champ: string) => `<span class="a-completer">À compléter :
   <h2>Qui reçoit vos données</h2>
   <p>
     Seule la fondatrice du Cabinet accède aux informations de votre réservation. Les prestataires techniques agissent pour son compte :
-    <strong>Vercel</strong> (hébergement), <strong>Calendly</strong> (rendez-vous) et <strong>Stripe</strong> (paiement).
+    <strong>Vercel</strong> (hébergement), <strong>Calendly</strong> (rendez-vous), <strong>Stripe</strong> (paiement) et, si vous l’acceptez,
+    <strong>Google</strong> (mesure d’audience, voir ses <a href="https://policies.google.com/privacy?hl=fr" rel="noopener">règles de confidentialité</a>).
     Aucune donnée n’est vendue, louée, ni transmise à des fins publicitaires.
   </p>
 
   <h2>Transferts hors de l’Union européenne</h2>
   <p>
-    Vercel, Calendly et Stripe sont établis aux États-Unis : vos données peuvent y être traitées. Ces transferts sont encadrés par les
+    Vercel, Calendly, Stripe et Google sont établis aux États-Unis : vos données peuvent y être traitées. Ces transferts sont encadrés par les
     clauses contractuelles types de la Commission européenne et, le cas échéant, par le cadre de protection des données UE–États-Unis
     auquel ces prestataires adhèrent.
   </p>
@@ -100,7 +106,7 @@ const aCompleter = (champ: string) => `<span class="a-completer">À compléter :
   <h2>Mise à jour</h2>
   <p>
     Cette politique peut évoluer avec le site ou la réglementation. La version en ligne est celle qui fait foi ;
-    elle a été revue le <time datetime="2026-09-28">28 septembre 2026</time>.
+    elle a été revue le <time datetime="2026-12-31">31 décembre 2026</time>.
   </p>
 </PageTexte>
 

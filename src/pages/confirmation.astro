@@ -46,6 +46,24 @@ const ponctualite = consultation.conditions.find((c) => /ponctualit/i.test(c));
   </section>
 </Base>
 
+<script>
+  // Compte la réservation (si la mesure d'audience est acceptée), une seule fois : ni une visite directe
+  // de cette page ni son rechargement ne sont comptés. Deux arrivées possibles : le module intégré (repère posé
+  // par Reservation.astro) ou la redirection depuis la page Calendly (numéro relevé par Consentement.astro).
+  const REPERE = 'pamojah-reservation';
+  const w = window as unknown as { pamojahReservation?: string | null; pamojahMesurer?: (e: string) => boolean };
+  const uuid = w.pamojahReservation;
+  const compter = () => {
+    try {
+      const repere = sessionStorage.getItem(REPERE);
+      if (repere !== 'a-compter' && (!uuid || repere === uuid)) return;
+      if (w.pamojahMesurer?.('reservation_confirmee')) sessionStorage.setItem(REPERE, uuid ?? 'comptee');
+    } catch {}
+  };
+  compter();
+  document.addEventListener('pamojah:consentement', compter);
+</script>
+
 <style>
   .espace { margin-top: var(--e-6); }
   .confirmation { max-width: 50rem; padding-top: var(--e-8); }

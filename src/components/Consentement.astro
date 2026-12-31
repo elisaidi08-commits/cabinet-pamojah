@@ -2,7 +2,7 @@
 // Bandeau de consentement (recommandations CNIL) : refus par défaut, « Tout refuser » aussi visible que
 // « Tout accepter », choix conservé 6 mois, modifiable à tout moment (lien « Gérer les cookies » du pied de page).
 // Deux catégories :
-//  - mesure : mesure d'audience Vercel Analytics (sans cookie, statistiques agrégées) ;
+//  - mesure : mesure d'audience Google Analytics (cookies _ga, publicité désactivée) ;
 //  - services : services externes chargés automatiquement (calendrier Calendly et paiement Stripe).
 // Les autres composants écoutent l'évènement « pamojah:consentement » ou lisent window.pamojahConsentement.
 ---
@@ -17,7 +17,7 @@
   <div class="consentement__choix" data-choix hidden>
     <label class="consentement__option">
       <input type="checkbox" data-categorie="mesure" />
-      <span><strong>Mesure d’audience</strong> — statistiques de visite anonymes (Vercel Analytics).</span>
+      <span><strong>Mesure d’audience</strong> — statistiques de visite avec Google Analytics (cookies de mesure, sans publicité).</span>
     </label>
     <label class="consentement__option">
       <input type="checkbox" data-categorie="services" />
@@ -86,7 +86,9 @@
 
 <script>
   type Consentement = { mesure: boolean; services: boolean; date: number };
-  const CLE = 'pamojah-consentement';
+  // « -2 » : l'accord donné pour Vercel Analytics (sans cookie) ne vaut pas pour Google Analytics, on redemande.
+  const CLE = 'pamojah-consentement-2';
+  try { localStorage.removeItem('pamojah-consentement'); } catch {}
   const DUREE = 182 * 24 * 3600 * 1000; // 6 mois, puis on redemande
 
   const bandeau = document.querySelector<HTMLElement>('[data-consentement]')!;
@@ -103,22 +105,91 @@
     }
   };
 
-  // Mesure d'audience Vercel : chargée seulement après accord, et seulement sur le site en ligne.
+  // Mesure d'audience Google Analytics : rien n'est chargé ni déposé avant l'accord, et seulement sur le site en ligne.
+  const ID_MESURE = 'G-EQVZ62EZ3P';
+  const enLigne = location.hostname === 'www.cabinetpamojah.pro';
+  const w = window as unknown as Record<string, unknown> & {
+    dataLayer?: unknown[];
+    pamojahMesurer?: (evenement: string, details?: Record<string, string>) => boolean;
+    pamojahReservation?: string | null;
+  };
   let mesureChargee = false;
+
+  // gtag attend l'objet « arguments » tel quel, pas un tableau.
+  function gtag(..._: unknown[]) {
+    (w.dataLayer = w.dataLayer || []).push(arguments);
+  }
+
+  // Calendly peut ajouter le nom et l'email de la visiteuse à l'adresse de /confirmation/ :
+  // seuls les paramètres de campagne (utm_…) sont transmis à Google.
+  const adressePropre = (adresse: string) => {
+    if (!adresse) return '';
+    const u = new URL(adresse);
+    [...u.searchParams.keys()].filter((k) => !k.startsWith('utm_')).forEach((k) => u.searchParams.delete(k));
+    u.hash = '';
+    return u.href;
+  };
+
+  // Page de confirmation : ces données personnelles sont retirées de l'adresse avant tout chargement de Google ;
+  // seul le numéro de réservation est gardé, en mémoire, pour ne la compter qu'une fois.
+  if (location.pathname.startsWith('/confirmation') && location.search) {
+    w.pamojahReservation = new URLSearchParams(location.search).get('invitee_uuid');
+    history.replaceState(history.state, '', adressePropre(location.href));
+  }
+
+  const effacerCookiesMesure = () => {
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n === '_ga' || n.startsWith('_ga_')).forEach((n) => {
+      ['', `; domain=${location.hostname}`, `; domain=.${location.hostname.replace(/^www\./, '')}`].forEach((d) => {
+        document.cookie = `${n}=; max-age=0; path=/${d}`;
+      });
+    });
+  };
+
   const chargerMesure = () => {
-    if (mesureChargee || ['localhost', '127.0.0.1'].includes(location.hostname)) return;
+    if (mesureChargee || !enLigne) return;
     mesureChargee = true;
-    const w = window as unknown as { va?: (...a: unknown[]) => void; vaq?: unknown[] };
-    w.va = w.va || ((...a: unknown[]) => (w.vaq = w.vaq || []).push(a));
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    // « set » avant « js » : la balise de Google démarre dès « js » et ignore les réglages passés à « config ».
+    gtag('set', {
+      page_location: adressePropre(location.href),
+      page_referrer: adressePropre(document.referrer),
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: 395 * 24 * 3600, // 13 mois au plus (CNIL), sans prolongation à chaque visite
+      cookie_update: false,
+    });
+    gtag('js', new Date());
+    gtag('config', ID_MESURE);
     const s = document.createElement('script');
-    s.defer = true;
-    s.src = '/_vercel/insights/script.js';
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${ID_MESURE}`;
     document.head.append(s);
   };
+
+  // Accord retiré : la mesure est coupée, ses cookies effacés, et la page rechargée pour décharger le script de Google.
+  const arreterMesure = () => {
+    w[`ga-disable-${ID_MESURE}`] = true;
+    effacerCookiesMesure();
+    if (mesureChargee) location.reload();
+  };
+
+  // Pour les autres composants : envoie un évènement si la mesure est acceptée, sinon ne fait rien.
+  w.pamojahMesurer = (evenement, details = {}) => {
+    if (!mesureChargee) return false;
+    gtag('event', evenement, details);
+    return true;
+  };
+  document.addEventListener('click', (e) => {
+    const lien = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+    if (lien && (/(^|\.)(wa\.me|whatsapp\.com)$/.test(lien.hostname) || lien.protocol === 'whatsapp:')) {
+      w.pamojahMesurer?.('clic_whatsapp', { page: location.pathname });
+    }
+  });
 
   const appliquer = (c: Consentement) => {
     (window as unknown as { pamojahConsentement: Consentement }).pamojahConsentement = c;
     if (c.mesure) chargerMesure();
+    else arreterMesure();
     document.dispatchEvent(new CustomEvent('pamojah:consentement', { detail: c }));
   };
 
@@ -173,5 +244,12 @@
 
   const existant = lire();
   if (existant) appliquer(existant);
-  else ouvrir(false);
+  else {
+    effacerCookiesMesure();
+    ouvrir(false);
+  }
+  // Accord retiré dans un autre onglet : cet onglet cesse aussi de mesurer.
+  addEventListener('storage', (e) => {
+    if (e.key === CLE && mesureChargee && !lire()?.mesure) arreterMesure();
+  });
 </script>

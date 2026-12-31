@@ -121,7 +121,7 @@ Vérifié : construction sans erreur (20 pages) ; axe-core WCAG 2.2 AA **0 viola
 - **Réservation** : le calendrier Calendly (paiement Stripe) ne se charge que quand la visiteuse clique sur « Voir les créneaux disponibles » ; après la réservation, elle est renvoyée vers `/confirmation/`.
 - **Logos vectorisés** depuis la charte (`src/assets/logos/`) : le Pilier prend la couleur du texte, la bande reste dorée. Icône d'onglet : le Pilier.
 - **Photos Pexels choisies par la cliente**, étalonnées (chaud, désaturé) : portraits de la cible, jamais présentées comme clientes ni comme Huguette.
-- **Bandeau cookies** conforme CNIL (refus par défaut, choix conservé 6 mois, « Gérer les cookies » dans le pied de page) : mesure d'audience Vercel Analytics et affichage automatique du calendrier seulement après accord. Polices hébergées sur le site (pas de Google Fonts).
+- **Bandeau cookies** conforme CNIL (refus par défaut, choix conservé 6 mois, « Gérer les cookies » dans le pied de page) : mesure d'audience Google Analytics et affichage automatique du calendrier seulement après accord. Polices hébergées sur le site (pas de Google Fonts).
 - **Administration Keystatic** (`/keystatic`) : Huguette modifie les textes de l'accueil et du film, sa page et son portrait, la Consultation, les deux programmes, les articles, la FAQ, les avis et les coordonnées. Mode d'emploi : `ADMIN.md`.
 - **Vérifié dans Brave**, ordinateur (1440 px) et téléphone (390 px) : 17 pages sans erreur, aucun lien interne cassé, film testé dans les deux sens, menu mobile (focus gardé, fermeture par Échap).
 - **Accessibilité** : audit axe-core WCAG 2.2 AA — **0 violation** sur les 13 pages auditées.
@@ -163,7 +163,7 @@ Passage de la liste « ce qu'il nous faut absolument », point par point.
 | Liens cassés | 17 liens internes vérifiés, aucun cassé |
 | Validation de formulaire | Aucun formulaire sur le site : la réservation et le paiement se font dans Calendly |
 | Anti-spam | Pas de formulaire donc pas de spam ; l'adresse email reste un lien `mailto:` volontairement lisible |
-| Outil analytique | Vercel Analytics câblé et conditionné au consentement — **reste à activer dans le tableau de bord Vercel** |
+| Outil analytique | Google Analytics (`G-EQVZ62EZ3P`), conditionné au consentement (remplace Vercel Analytics, 31/12/2026) |
 | CTA clairs | « Réserver ma Consultation d'Axe » partout ; les libellés courts portent un intitulé complet pour les lecteurs d'écran |
 
 En-têtes de sécurité (`vercel.json`) : politique de sécurité de contenu (scripts, images, polices et vidéos limités au site ; iframes limités à Calendly et Stripe), HSTS, `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`. L'espace d'administration est exclu de la CSP pour ne pas gêner Keystatic.
